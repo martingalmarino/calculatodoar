@@ -603,3 +603,103 @@ form.campos{border:1px solid var(--linea)}
 @media(min-width:600px){.guia{grid-template-columns:200px 1fr}}
 .guia .tit{font-size:1.45rem}
 .guia .acc{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);margin-top:var(--s3)}
+
+/* Página de calculadora */
+.pagina-calc .migas{margin:var(--s4) 0 var(--s2)}
+.pagina-calc .cab-calc .k{font:700 .74rem/1.2 var(--fuente);letter-spacing:.09em;text-transform:uppercase;color:var(--herr);margin:0 0 6px}
+.pagina-calc .cab-calc h1{font-size:clamp(1.7rem,4.6vw,2.7rem);font-weight:700;letter-spacing:-.022em;line-height:1.06;margin:0}
+.pagina-calc .sello{display:flex;flex-wrap:wrap;gap:4px 14px;margin:var(--s2) 0 0;padding:0;list-style:none;font-size:.9rem;color:var(--tinta-2)}
+.pagina-calc .sello li{display:inline-flex;align-items:baseline;gap:6px}
+.pagina-calc .sello b{color:var(--tinta);font-weight:600}
+.pagina-calc .sello a{color:var(--herr);font-weight:600}
+.pagina-calc .cab-calc .intro{margin-top:var(--s3)}
+.pagina-calc .cab-calc .intro .prosa{margin:0;color:var(--tinta-2);max-width:46rem;font-size:1.02rem}
+.pagina-calc .app-calc{display:grid;gap:var(--s5);margin-top:var(--s4);align-items:start}
+@media(min-width:1000px){.pagina-calc .app-calc.con-contexto{grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--s6)}}
+.pagina-calc .tablero{background:var(--superficie);border:2px solid var(--herr);border-radius:var(--radio);overflow:hidden;min-width:0}
+.pagina-calc .tablero .calc{margin:0;gap:0;align-items:stretch}
+.pagina-calc .tablero .calc > p{margin:0;padding:var(--s4) var(--s5) 0;color:var(--tinta-2);font-size:.95rem}
+.pagina-calc .resultado{position:static}
+.pagina-calc .tablero > .descargo{margin:0;padding:var(--s3) var(--s4);border-top:1px solid var(--regla);background:var(--superficie);font-size:.86rem}
+@media(min-width:760px){
+  .pagina-calc .tablero .calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pagina-calc .tablero .calc > :not(form):not(.resultado){grid-column:1 / -1}
+  .pagina-calc .tablero form.campos{grid-column:1;border:0;border-right:1px solid var(--regla);border-radius:0;margin:0}
+  .pagina-calc .tablero .resultado{grid-column:2;border:0;border-radius:0;background:var(--herr-fondo);margin:0}
+}
+.pagina-calc .resultado .rot{font-size:.78rem;letter-spacing:.09em}
+.pagina-calc .resultado output.grande{font-size:clamp(2.2rem,8vw,3.4rem);color:var(--herr)}
+.pagina-calc .tablero .resultado table{background:var(--superficie);border-radius:var(--radio)}
+.pagina-calc .tablero .resultado th,.pagina-calc .tablero .resultado td{padding:9px var(--s3);border-bottom:1px solid var(--regla)}
+.pagina-calc .tablero .resultado tr.tot th,.pagina-calc .tablero .resultado tr.tot td{border-top:2px solid var(--tinta);border-bottom:0;background:transparent;color:var(--tinta)}
+.pagina-calc .contexto{display:grid;gap:var(--s4);align-content:start;min-width:0}
+.pagina-calc .reloj{background:var(--banda);color:var(--banda-texto);border-radius:var(--radio);padding:var(--s4)}
+.pagina-calc .reloj .k{font:700 .72rem/1.2 var(--fuente);letter-spacing:.09em;text-transform:uppercase;color:var(--banda-texto-2);margin:0}
+.pagina-calc .reloj .d{display:block;font:700 2.4rem/1 var(--fuente-tit);margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.pagina-calc .reloj p{margin:0;font-size:.95rem;color:var(--banda-texto)}
+.pagina-calc .reloj small{display:block;margin-top:var(--s2);color:var(--banda-texto-2);font-size:.82rem;line-height:1.4}
+.pagina-calc .reloj :focus-visible{outline-color:var(--banda-texto)}
+.pagina-calc .ctx-nota{border-top:3px solid var(--acento);padding-top:var(--s3)}
+.pagina-calc .media.r43{aspect-ratio:4/3;overflow:hidden;background:var(--regla)}
+.pagina-calc .media img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.pagina-calc .ctx-nota .media{margin-bottom:var(--s3)}
+.pagina-calc .ctx-nota .tit{font-size:1.3rem}
+.pagina-calc .ctx-nota .k2{font:700 .72rem/1.2 var(--fuente);letter-spacing:.09em;text-transform:uppercase;color:var(--acento);margin:var(--s3) 0 var(--s2)}
+.pagina-calc .ppp{margin:0;padding:0;list-style:none;counter-reset:p}
+.pagina-calc .ppp li{position:relative;padding:0 0 var(--s2) 1.6rem;font-size:.95rem;line-height:1.45}
+.pagina-calc .ppp li::before{counter-increment:p;content:counter(p);position:absolute;left:0;top:2px;font:700 .8rem/1.4 var(--fuente);color:#fff;background:var(--acento);width:1.15rem;text-align:center;border-radius:2px}
+.pagina-calc .cifras-c{margin-top:var(--s6);border-top:2px solid var(--tinta);border-bottom:1px solid var(--regla);display:grid;grid-template-columns:1fr 1fr}
+.pagina-calc .cifras-c > div{padding:var(--s3) var(--s4) var(--s3) 0;min-width:0}
+.pagina-calc .cifras-c > div + div{padding-left:var(--s3);border-left:1px solid var(--regla)}
+.pagina-calc .cifras-c .v{display:block;font:700 1.35rem/1.15 var(--fuente);font-variant-numeric:tabular-nums;color:var(--tinta);text-wrap:balance}
+.pagina-calc .cifras-c .q{display:block;font-size:.86rem;color:var(--tinta-2);margin-top:2px;line-height:1.35}
+.pagina-calc .cifras-c .n{display:block;font-size:.78rem;color:var(--tinta-2);margin-top:4px;line-height:1.35}
+@media(min-width:900px){.pagina-calc .cifras-c{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:899px){
+  .pagina-calc .cifras-c > div:nth-child(odd){border-left:0;padding-left:0}
+  .pagina-calc .cifras-c > div:nth-child(n+3){border-top:1px solid var(--regla)}
+  .pagina-calc .cifras-c > div:nth-child(3){border-left:0;padding-left:0}
+}
+.pagina-calc .en-noticias{margin-top:var(--s6)}
+.pagina-calc .en-noticias .grid{display:grid;gap:var(--s4)}
+@media(min-width:700px){.pagina-calc .en-noticias .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}}
+.pagina-calc .en-noticias .media{margin-bottom:var(--s3)}
+.pagina-calc .en-noticias .tit{font-size:1.15rem;line-height:1.2}
+.pagina-calc .en-noticias .tit a{color:inherit;text-decoration:none}
+.pagina-calc .en-noticias .tit a:hover{color:var(--acento)}
+@media(max-width:699px){
+  .pagina-calc .en-noticias article{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--s3);border-bottom:1px solid var(--regla);padding-bottom:var(--s3)}
+  .pagina-calc .en-noticias article .media{margin:0}
+}
+.pagina-calc .cuerpo-c{display:grid;gap:var(--s6);padding-top:var(--s6);align-items:start}
+@media(min-width:1000px){.pagina-calc .cuerpo-c{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}}
+.pagina-calc .bloque{border:0;border-top:2px solid var(--tinta);border-radius:0;background:transparent;padding:var(--s3) 0 0}
+.pagina-calc .bloque + .bloque{margin-top:var(--s6)}
+.pagina-calc .bloque h2{font-family:var(--fuente-tit);font-size:1.55rem;margin:0 0 var(--s3)}
+.pagina-calc .bloque h3{margin:var(--s4) 0 var(--s2);font-size:1.05rem}
+.pagina-calc .bloque p{margin:0 0 var(--s3)}
+.pagina-calc .preguntas details{background:transparent;border:0;border-bottom:1px solid var(--regla);border-radius:0;margin:0;padding:0}
+.pagina-calc .preguntas summary{padding:var(--s3) 0;font-weight:700}
+.pagina-calc .preguntas summary::after{display:none}
+.pagina-calc .preguntas details p{padding:0 0 var(--s3);color:var(--tinta-2)}
+.pagina-calc #fuentes{margin:0}
+.pagina-calc #fuentes ul{list-style:none;margin:0;padding:0}
+.pagina-calc #fuentes li{padding:var(--s3) 0;border-bottom:1px solid var(--regla);font-size:.95rem}
+.pagina-calc #fuentes a{color:var(--herr);font-weight:600}
+.pagina-calc .rail-c{min-width:0}
+.pagina-calc .rail-c .herr-mod p:last-child{margin:var(--s3) 0 0}
+.pagina-calc .rail-c .herr-mod p:last-child a{font-weight:600}
+@media(max-width:759px){
+  .pagina-calc .migas{margin-top:var(--s3)}
+  .pagina-calc .cab-calc h1{font-size:1.6rem}
+  .pagina-calc .cab-calc .intro{display:none}
+  .pagina-calc .app-calc{margin-top:var(--s3)}
+  .pagina-calc .tablero .calc{display:flex;flex-direction:column}
+  .pagina-calc .tablero form.campos{display:contents}
+  .pagina-calc .tablero .calc > *{order:5}
+  .pagina-calc .tablero form.campos > :first-child{order:1;padding:var(--s4) var(--s4) var(--s2)}
+  .pagina-calc .tablero .resultado{order:2}
+  .pagina-calc .tablero form.campos > :not(:first-child){order:3;padding-left:var(--s4);padding-right:var(--s4)}
+  .pagina-calc .tablero form.campos > :last-child{padding-bottom:var(--s4)}
+  .pagina-calc .tablero form.campos > :first-child .ayuda{display:none}
+}
