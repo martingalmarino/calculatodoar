@@ -6,14 +6,14 @@ slug: fondo-de-asistencia-laboral-arranca-en-diciembre
 tipo: actualidad
 categoria: laboral
 fechaPublicacion: "2026-11-26"
-fechaActualizacion: "2026-11-26"
+fechaActualizacion: "2026-11-30"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
   src: /noticias/imagenes/fondo-de-asistencia-laboral-arranca-en-diciembre-16x9.webp
-  alt: "Gráfico del Fondo de Asistencia Laboral con un ejemplo de base de cálculo de $1.500.000 por trabajador: una mipyme con Certificado MiPyME destina el 2,5%, $37.500 por mes, y una empresa grande el 1%, $15.000. Esa suma se descuenta de las contribuciones patronales, por lo que el costo total no cambia. Al costado, las fechas: régimen vigente desde el 1 de diciembre de 2026, primera contribución con el período devengado diciembre de 2026, carencia de 12 meses antes de cubrir despidos y cooperativas que necesitan el Certificado MiPyME según la RG 5928."
-  credito: "Elaboración Calculalo, con datos de la Ley 27.802, el Decreto 1228/2026 y las resoluciones generales 5907, 5915 y 5928 de ARCA. Ejemplo ilustrativo."
-  epigrafe: "Cuánto va al Fondo de Asistencia Laboral por un trabajador con una base de $1.500.000, según el tamaño del empleador. Ejemplo ilustrativo; la contribución se descuenta de las contribuciones patronales."
+  alt: "Trabajadora con delantal opera una prensa en un taller; al fondo, un compañero trabaja en otro banco. Imagen ilustrativa."
+  credito: "Imagen ilustrativa"
+  epigrafe: "Trabajo en un taller cooperativo."
   og: /noticias/imagenes/fondo-de-asistencia-laboral-arranca-en-diciembre-og.webp
 calculadoraRelacionada:
   categoria: laboral
@@ -66,6 +66,11 @@ Un ejemplo ilustrativo, para un trabajador con una base de cálculo de $1.500.00
 - **Empresa grande:** 1%, **$15.000 por mes**.
 
 En los dos casos, ese importe se resta de las contribuciones patronales del mismo trabajador. Si la empresa mantiene ese sueldo durante 12 meses, la pyme habrá derivado $450.000 a su cuenta, sin contar el rendimiento de la inversión.
+
+<figure>
+<img src="/noticias/imagenes/fondo-de-asistencia-laboral-arranca-en-diciembre-infografia.webp" alt="Gráfico del Fondo de Asistencia Laboral con un ejemplo de base de cálculo de $1.500.000 por trabajador: una mipyme con Certificado MiPyME destina el 2,5%, $37.500 por mes, y una empresa grande el 1%, $15.000. Esa suma se descuenta de las contribuciones patronales, por lo que el costo total no cambia. Al costado, las fechas: régimen vigente desde el 1 de diciembre de 2026, primera contribución con el período devengado diciembre de 2026, carencia de 12 meses antes de cubrir despidos y cooperativas que necesitan el Certificado MiPyME según la RG 5928." width="1600" height="900" style="max-width:100%;height:auto" />
+<figcaption>Cuánto va al Fondo de Asistencia Laboral por un trabajador con una base de $1.500.000, según el tamaño del empleador. Ejemplo ilustrativo; la contribución se descuenta de las contribuciones patronales. Elaboración Calculalo, con datos de la Ley 27.802, el Decreto 1228/2026 y las resoluciones generales 5907, 5915 y 5928 de ARCA. Ejemplo ilustrativo.</figcaption>
+</figure>
 
 ## Qué cambió para las cooperativas
 

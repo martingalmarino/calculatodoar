@@ -11,9 +11,9 @@ autor: "Redacción Calculalo"
 borrador: false
 imagen:
   src: /noticias/imagenes/impuesto-combustibles-postergado-enero-2027-16x9.webp
-  alt: "Gráfico con la línea de tiempo de los impuestos a los combustibles. De agosto a diciembre de 2026 rige el mismo incremento parcial por litro: en la nafta, $10,572 del impuesto sobre los combustibles líquidos y $0,648 del impuesto al dióxido de carbono; en el gasoil, $9,511 y $1,084, y $5,150 en la zona con tratamiento diferencial. El remanente de las actualizaciones de 2024, 2025 y de los tres primeros trimestres de 2026 pasa al 1 de enero de 2027, según el Decreto 1434/2026. Abajo, un ejemplo: en 50 litros de nafta, el incremento ya aplicado equivale a $561 de impuestos, sin IVA."
-  credito: "Elaboración Calculalo, con datos de los decretos 693/2026 y 1434/2026 (Boletín Oficial)."
-  epigrafe: "Incremento por litro vigente desde agosto de 2026 y nueva fecha para el resto del aumento. Los montos son de impuesto, no de precio en el surtidor."
+  alt: "Mano que sostiene una pistola de combustible en una estación de servicio; al fondo, un auto y otra persona, fuera de foco. Imagen ilustrativa."
+  credito: "Imagen ilustrativa"
+  epigrafe: "Carga de combustible en una estación de servicio."
   og: /noticias/imagenes/impuesto-combustibles-postergado-enero-2027-og.webp
 calculadoraRelacionada:
   categoria: hogar
@@ -60,6 +60,11 @@ Sigue el incremento parcial que se agregó en agosto con el [Decreto 693/2026](h
 La zona con tratamiento diferencial para el gasoil abarca Neuquén, La Pampa, Río Negro, Chubut, Santa Cruz, Tierra del Fuego, el partido de Patagones (Buenos Aires) y el departamento de Malargüe (Mendoza).
 
 Estos importes son el aumento que se suma a los montos fijos anteriores, no el impuesto total por litro.
+
+<figure>
+<img src="/noticias/imagenes/impuesto-combustibles-postergado-enero-2027-infografia.webp" alt="Gráfico con la línea de tiempo de los impuestos a los combustibles. De agosto a diciembre de 2026 rige el mismo incremento parcial por litro: en la nafta, $10,572 del impuesto sobre los combustibles líquidos y $0,648 del impuesto al dióxido de carbono; en el gasoil, $9,511 y $1,084, y $5,150 en la zona con tratamiento diferencial. El remanente de las actualizaciones de 2024, 2025 y de los tres primeros trimestres de 2026 pasa al 1 de enero de 2027, según el Decreto 1434/2026. Abajo, un ejemplo: en 50 litros de nafta, el incremento ya aplicado equivale a $561 de impuestos, sin IVA." width="1600" height="900" style="max-width:100%;height:auto" />
+<figcaption>Incremento por litro vigente desde agosto de 2026 y nueva fecha para el resto del aumento. Los montos son de impuesto, no de precio en el surtidor. Elaboración Calculalo, con datos de los decretos 693/2026 y 1434/2026 (Boletín Oficial).</figcaption>
+</figure>
 
 ## Qué queda para enero
 

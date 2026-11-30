@@ -5,14 +5,14 @@ slug: inflacion-octubre-2026-indec
 tipo: actualidad
 categoria: finanzas
 fechaPublicacion: "2026-11-12"
-fechaActualizacion: "2026-11-12"
+fechaActualizacion: "2026-11-30"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
   src: /noticias/imagenes/inflacion-octubre-2026-indec-16x9.webp
-  alt: "Gráfico de barras con la variación mensual del IPC nacional de octubre de 2025 a octubre de 2026. Octubre de 2026, resaltado, marca 2,2%; marzo de 2026 fue el mes más alto, con 3,4%, y agosto el más bajo, con 1,7%."
-  credito: "Elaboración Calculalo, con datos del INDEC."
-  epigrafe: "Variación mensual del nivel general del IPC, total nacional, de octubre de 2025 a octubre de 2026. Fuente: INDEC, informe técnico del IPC de octubre de 2026."
+  alt: "Mujer recorre la verdulería de un supermercado, elige tomates y lleva un canasto de mimbre; los carteles de precios quedan fuera de foco. Imagen ilustrativa."
+  credito: "Imagen ilustrativa"
+  epigrafe: "Una compradora elige verduras en el supermercado."
   og: /noticias/imagenes/inflacion-octubre-2026-indec-og.webp
 calculadoraRelacionada:
   categoria: finanzas
@@ -80,6 +80,11 @@ Con 2,2%, octubre fue la suba mensual más alta desde abril (2,6%), según la se
 Las cifras salen de la serie publicada por el INDEC. La variación acumulada no es la suma de los porcentajes mensuales: el organismo la calcula como variación encadenada de los índices respecto de diciembre de 2025.
 
 Por regiones, el nivel general subió 2,0% en GBA, 2,6% en Pampeana, 1,5% en el Noreste, 1,7% en el Noroeste, 2,3% en Cuyo y 2,5% en Patagonia.
+
+<figure>
+<img src="/noticias/imagenes/inflacion-octubre-2026-indec-infografia.webp" alt="Gráfico de barras con la variación mensual del IPC nacional de octubre de 2025 a octubre de 2026. Octubre de 2026, resaltado, marca 2,2%; marzo de 2026 fue el mes más alto, con 3,4%, y agosto el más bajo, con 1,7%." width="1600" height="900" style="max-width:100%;height:auto" />
+<figcaption>Variación mensual del nivel general del IPC, total nacional, de octubre de 2025 a octubre de 2026. Fuente: INDEC, informe técnico del IPC de octubre de 2026. Elaboración Calculalo, con datos del INDEC.</figcaption>
+</figure>
 
 ## ¿De cuánto es el aumento de las jubilaciones y pensiones de diciembre?
 

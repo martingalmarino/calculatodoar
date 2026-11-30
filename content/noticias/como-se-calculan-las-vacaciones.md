@@ -5,14 +5,14 @@ slug: como-se-calculan-las-vacaciones
 tipo: guia
 categoria: laboral
 fechaPublicacion: "2026-11-25"
-fechaActualizacion: "2026-11-25"
+fechaActualizacion: "2026-11-30"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
   src: /noticias/imagenes/como-se-calculan-las-vacaciones-16x9.webp
-  alt: "Infografía de un ejemplo ficticio para calcular las vacaciones: ingreso el 1 de junio de 2019, antigüedad al 31 de diciembre de 2026 que da 21 días, sueldo bruto de $1.500.000, valor diario de $60.000 al dividir por 25, total bruto de $1.260.000, plus vacacional de $210.000 y $1.045.800 en mano tras el 17% de aportes. Abajo, la escala legal de 14, 21, 28 y 35 días y las reglas del artículo 154: aviso de 30 días, período del 1 de octubre al 30 de abril y tramos de al menos 7 días."
-  credito: "Elaboración calculalo, con un ejemplo ficticio identificado como tal y la fórmula de la calculadora de vacaciones, con base en la Ley de Contrato de Trabajo y la Ley 27.802."
-  epigrafe: "Pasos de un ejemplo ficticio: 21 días por la antigüedad al 31 de diciembre y el sueldo mensual dividido por 25. El aviso escrito es de 30 días y, por acuerdo, las vacaciones se pueden fraccionar en tramos de al menos 7 días."
+  alt: "Valija abierta sobre una cama, con ropa de verano, sandalias y un sombrero, junto a una ventana. Imagen ilustrativa."
+  credito: "Imagen ilustrativa"
+  epigrafe: "Una valija preparada para un viaje."
   og: /noticias/imagenes/como-se-calculan-las-vacaciones-og.webp
 calculadoraRelacionada:
   categoria: laboral
@@ -99,6 +99,11 @@ Sobre el bruto se descuentan los mismos aportes del sueldo: 11% de jubilación, 
 El mes de las vacaciones puede ser el de mayor remuneración del semestre y cambiar la base del [aguinaldo](/noticias/como-se-calcula-el-aguinaldo/). Ganancias, si corresponde, se resuelve sobre el conjunto de los ingresos.
 
 Con la fecha de ingreso, el año y el sueldo bruto mensual —o el jornal diario— se puede reproducir esta cuenta en la [calculadora de vacaciones](/laboral/vacaciones/).
+
+<figure>
+<img src="/noticias/imagenes/como-se-calculan-las-vacaciones-infografia.webp" alt="Infografía de un ejemplo ficticio para calcular las vacaciones: ingreso el 1 de junio de 2019, antigüedad al 31 de diciembre de 2026 que da 21 días, sueldo bruto de $1.500.000, valor diario de $60.000 al dividir por 25, total bruto de $1.260.000, plus vacacional de $210.000 y $1.045.800 en mano tras el 17% de aportes. Abajo, la escala legal de 14, 21, 28 y 35 días y las reglas del artículo 154: aviso de 30 días, período del 1 de octubre al 30 de abril y tramos de al menos 7 días." width="1600" height="900" style="max-width:100%;height:auto" />
+<figcaption>Pasos de un ejemplo ficticio: 21 días por la antigüedad al 31 de diciembre y el sueldo mensual dividido por 25. El aviso escrito es de 30 días y, por acuerdo, las vacaciones se pueden fraccionar en tramos de al menos 7 días. Elaboración calculalo, con un ejemplo ficticio identificado como tal y la fórmula de la calculadora de vacaciones, con base en la Ley de Contrato de Trabajo y la Ley 27.802.</figcaption>
+</figure>
 
 ## Cuándo se toman y cómo se avisan
 

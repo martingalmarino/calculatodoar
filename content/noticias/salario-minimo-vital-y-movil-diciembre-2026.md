@@ -6,14 +6,14 @@ slug: salario-minimo-vital-y-movil-diciembre-2026
 tipo: actualidad
 categoria: laboral
 fechaPublicacion: "2026-11-27"
-fechaActualizacion: "2026-11-27"
+fechaActualizacion: "2026-11-30"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
   src: /noticias/imagenes/salario-minimo-vital-y-movil-diciembre-2026-16x9.webp
-  alt: "Gráfico de barras del salario mínimo, vital y móvil mensual por jornada completa, de septiembre de 2026 a abril de 2027, en miles de pesos: 383,8 en septiembre, 391,2 en octubre, 398,8 en noviembre, 406,4 en diciembre (destacado), 414,2 en enero, 422,0 en febrero, 429,6 en marzo y 437,0 en abril. Al costado, cuatro datos: $2.032 por hora para jornalizados, $406.400 de tope y $203.200 de piso de la prestación por desempleo, y $414.200 desde el 1 de enero de 2027."
-  credito: "Elaboración Calculalo con datos de la Resolución 4/2026 del Consejo Nacional del Empleo, la Productividad y el Salario Mínimo, Vital y Móvil."
-  epigrafe: "El salario mínimo, mes por mes, según el cronograma de la Resolución 4/2026. Diciembre, en cobre, es el escalón que entra en vigencia el martes 1."
+  alt: "Hombre de mediana edad, con camisa de trabajo azul, revisa algo sobre un banco en un taller iluminado por una ventana. Imagen ilustrativa."
+  credito: "Imagen ilustrativa"
+  epigrafe: "Un trabajador en su taller."
   og: /noticias/imagenes/salario-minimo-vital-y-movil-diciembre-2026-og.webp
 calculadoraRelacionada:
   categoria: laboral
@@ -73,6 +73,11 @@ La segunda cuota del aguinaldo, que vence el 18 de diciembre, es el 50% de la ma
 La resolución ya tiene fijados los próximos escalones: $414.200 desde el 1 de enero de 2027, $422.000 en febrero, $429.600 en marzo y $437.000 en abril, con un valor hora de $2.185 al final del período. Para los meses posteriores no hay montos definidos.
 
 La suba de diciembre, del 1,9%, queda por debajo del 2,2% que el INDEC informó como inflación de octubre, el último dato publicado. El IPC de noviembre se conocerá el 15 de diciembre.
+
+<figure>
+<img src="/noticias/imagenes/salario-minimo-vital-y-movil-diciembre-2026-infografia.webp" alt="Gráfico de barras del salario mínimo, vital y móvil mensual por jornada completa, de septiembre de 2026 a abril de 2027, en miles de pesos: 383,8 en septiembre, 391,2 en octubre, 398,8 en noviembre, 406,4 en diciembre (destacado), 414,2 en enero, 422,0 en febrero, 429,6 en marzo y 437,0 en abril. Al costado, cuatro datos: $2.032 por hora para jornalizados, $406.400 de tope y $203.200 de piso de la prestación por desempleo, y $414.200 desde el 1 de enero de 2027." width="1600" height="900" style="max-width:100%;height:auto" />
+<figcaption>El salario mínimo, mes por mes, según el cronograma de la Resolución 4/2026. Diciembre, en cobre, es el escalón que entra en vigencia el martes 1. Elaboración Calculalo con datos de la Resolución 4/2026 del Consejo Nacional del Empleo, la Productividad y el Salario Mínimo, Vital y Móvil.</figcaption>
+</figure>
 
 ## Cuánto te queda a vos
 
