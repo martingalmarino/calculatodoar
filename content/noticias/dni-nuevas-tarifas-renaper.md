@@ -5,14 +5,14 @@ slug: dni-nuevas-tarifas-renaper
 tipo: actualidad
 categoria: finanzas
 fechaPublicacion: "2026-11-12"
-fechaActualizacion: "2026-11-12"
+fechaActualizacion: "2026-11-30"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
   src: /noticias/imagenes/dni-nuevas-tarifas-renaper-16x9.webp
-  alt: "Gráfico de barras horizontales que compara aranceles del DNI: el regular de personas argentinas pasa de $10.000 a $20.000; el exprés, de $26.000 a $52.000; el de 24 horas hábiles, de $41.000 a $82.000; el instantáneo, de $57.000 a $114.000; y el de personas extranjeras, de $20.000 a $40.000. Las tarifas anteriores son de la Resolución 19/2026, vigentes hasta el 20 de noviembre de 2026; las nuevas, de la Resolución 151/2026, desde el 21 de noviembre."
-  credito: "Elaboración calculalo, con datos de los anexos de la Resolución 19/2026 y de la Resolución 151/2026."
-  epigrafe: "Aranceles principales del DNI: lo que rige hasta el 20 de noviembre de 2026 y lo que valdrá desde el 21, según los anexos de las Resoluciones 19/2026 y 151/2026."
+  alt: "Personas esperan sentadas en la sala de un organismo público, de espaldas a la cámara; en primer plano, un hombre sostiene una carpeta cerrada. Imagen ilustrativa."
+  credito: "Imagen ilustrativa"
+  epigrafe: "Fila de espera en un organismo público."
   og: /noticias/imagenes/dni-nuevas-tarifas-renaper-og.webp
 calculadoraRelacionada:
   categoria: finanzas
@@ -48,6 +48,11 @@ Las modalidades más rápidas también se duplican. El DNI exprés pasa de $26.0
 Esos importes anteriores constan en el anexo de la Resolución 19/2026 del entonces Ministerio del Interior, cuyo artículo 1° queda sin efecto. No todos los trámites se duplican: las copias autenticadas suben de $8.000 a $10.500 y de $9.000 a $11.500; el peritaje de DNI (informe forense) pasa de $15.000 a $19.500; y la autorización de viaje al exterior de menores con pasaporte ordinario, de $30.000 a $39.000.
 
 La medida entra en vigencia a los diez días de su publicación, es decir, el sábado 21 de noviembre. El valor de la UAD y el cuadro en pesos deberán publicarse para consulta permanente en argentina.gob.ar y comunicarse a los registros civiles provinciales.
+
+<figure>
+<img src="/noticias/imagenes/dni-nuevas-tarifas-renaper-infografia.webp" alt="Gráfico de barras horizontales que compara aranceles del DNI: el regular de personas argentinas pasa de $10.000 a $20.000; el exprés, de $26.000 a $52.000; el de 24 horas hábiles, de $41.000 a $82.000; el instantáneo, de $57.000 a $114.000; y el de personas extranjeras, de $20.000 a $40.000. Las tarifas anteriores son de la Resolución 19/2026, vigentes hasta el 20 de noviembre de 2026; las nuevas, de la Resolución 151/2026, desde el 21 de noviembre." width="1600" height="900" style="max-width:100%;height:auto" />
+<figcaption>Aranceles principales del DNI: lo que rige hasta el 20 de noviembre de 2026 y lo que valdrá desde el 21, según los anexos de las Resoluciones 19/2026 y 151/2026. Elaboración calculalo, con datos de los anexos de la Resolución 19/2026 y de la Resolución 151/2026.</figcaption>
+</figure>
 
 ## Qué sigue sin cargo
 

@@ -6,14 +6,14 @@ slug: arca-plan-de-pagos-deudas-octubre-2026
 tipo: actualidad
 categoria: impuestos
 fechaPublicacion: "2026-11-17"
-fechaActualizacion: "2026-11-17"
+fechaActualizacion: "2026-11-30"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
   src: /noticias/imagenes/arca-plan-de-pagos-deudas-octubre-2026-16x9.webp
-  alt: "Infografía del plan de pagos de ARCA para deudas vencidas hasta el 31/10/2026. Micro y pequeñas empresas, pequeños contribuyentes y entidades sin fines de lucro: hasta 18 cuotas (9 para retenciones y percepciones) y 5% de pago a cuenta. Medianas empresas tramos 1 y 2: hasta 15 cuotas (7) y 10% de pago a cuenta. Tasa de 2,75% mensual, cuota mínima de $50.000 y adhesión hasta el 30/06/2027."
-  credito: "Elaboración Calculalo, con datos de ARCA."
-  epigrafe: "Condiciones del régimen especial de facilidades de pago. Fuente: ARCA, Resoluciones Generales 5875/2026 y 5924/2026, y micrositio Mis Facilidades."
+  alt: "Mujer de mediana edad, en una oficina sencilla, mira una computadora portátil con la pantalla apagada y una calculadora sobre el escritorio. Imagen ilustrativa."
+  credito: "Imagen ilustrativa"
+  epigrafe: "Una contribuyente revisa cuentas en un escritorio de trabajo."
   og: /noticias/imagenes/arca-plan-de-pagos-deudas-octubre-2026-og.webp
 calculadoraRelacionada:
   categoria: finanzas
@@ -78,6 +78,11 @@ Quedan afuera, entre otros, los condenados con sentencia firme por delitos tribu
 La tasa de financiación es de **2,75% mensual** para todos. Es la tasa de interés resarcitorio que regía cuando entró en vigor la RG 5875/2026. El pago a cuenta se calcula sobre el total de la deuda consolidada, y tanto ese pago como cada cuota tienen un mínimo de **$50.000**. Con deudas chicas, ese piso puede reducir la cantidad de cuotas posibles.
 
 Las cuotas son mensuales, iguales y consecutivas. Vencen el 16 de cada mes, desde el mes siguiente al de la consolidación, y se cobran por débito automático en la cuenta bancaria que se declare. Si el débito falla, hay un segundo intento el día 26.
+
+<figure>
+<img src="/noticias/imagenes/arca-plan-de-pagos-deudas-octubre-2026-infografia.webp" alt="Infografía del plan de pagos de ARCA para deudas vencidas hasta el 31/10/2026. Micro y pequeñas empresas, pequeños contribuyentes y entidades sin fines de lucro: hasta 18 cuotas (9 para retenciones y percepciones) y 5% de pago a cuenta. Medianas empresas tramos 1 y 2: hasta 15 cuotas (7) y 10% de pago a cuenta. Tasa de 2,75% mensual, cuota mínima de $50.000 y adhesión hasta el 30/06/2027." width="1600" height="900" style="max-width:100%;height:auto" />
+<figcaption>Condiciones del régimen especial de facilidades de pago. Fuente: ARCA, Resoluciones Generales 5875/2026 y 5924/2026, y micrositio Mis Facilidades. Elaboración Calculalo, con datos de ARCA.</figcaption>
+</figure>
 
 ## ¿Cuánto da la cuota? Un ejemplo
 

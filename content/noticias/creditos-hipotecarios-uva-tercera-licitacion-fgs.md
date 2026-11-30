@@ -6,14 +6,14 @@ slug: creditos-hipotecarios-uva-tercera-licitacion-fgs
 tipo: actualidad
 categoria: finanzas
 fechaPublicacion: "2026-11-18"
-fechaActualizacion: "2026-11-18"
+fechaActualizacion: "2026-11-30"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
   src: /noticias/imagenes/creditos-hipotecarios-uva-tercera-licitacion-fgs-16x9.webp
-  alt: "Gráfico de barras con las ofertas y los montos adjudicados en las dos últimas licitaciones de plazos fijos UVA del FGS: en octubre, ofertas por $246.000 millones y $200.000 millones adjudicados; en noviembre, ofertas por $273.000 millones y $200.000 millones adjudicados. Al costado, las condiciones de los créditos: tasa máxima UVA + 7,5% TNA, hasta 150.000 UVA, plazo mínimo de 15 años y 90 días para que los bancos presten los fondos."
-  credito: "Elaboración Calculalo, con datos del BCRA."
-  epigrafe: "Resultado de la segunda y la tercera licitación de plazos fijos UVA del FGS con destino a vivienda. Fuente: BCRA, Comunicados 51235 y 51241 y Comunicación B 13258."
+  alt: "Mujer joven con un tapado terracota, de pie en la vereda de un barrio, sostiene las llaves frente a la puerta de una casa. Imagen ilustrativa."
+  credito: "Imagen ilustrativa"
+  epigrafe: "Una persona con las llaves frente a una casa de barrio."
   og: /noticias/imagenes/creditos-hipotecarios-uva-tercera-licitacion-fgs-og.webp
 calculadoraRelacionada:
   categoria: finanzas
@@ -69,6 +69,11 @@ La Comunicación B 13258 del BCRA, que fijó las reglas de esta licitación, est
 La diferencia con el llamado de octubre está en el tipo de operación. Además de los créditos hipotecarios clásicos, el llamado de noviembre incluye los que se otorgan con boleto de compraventa y compromiso de constituir la hipoteca, o con garantía de hipoteca divisible pendiente de división. Es el caso típico de una unidad en un edificio que todavía no tiene escritura individual. El llamado de octubre (Comunicación B 13240) se refería solo a créditos hipotecarios.
 
 También cambió el formato de la licitación. En octubre hubo dos tramos, a uno y a cinco años, y el de un año se llevó apenas $3.252 millones (Comunicado 51235). En noviembre se licitó solo a cinco años y cada banco pudo ofertar hasta el 40% del monto, con otros límites ligados a su patrimonio y a su cartera hipotecaria.
+
+<figure>
+<img src="/noticias/imagenes/creditos-hipotecarios-uva-tercera-licitacion-fgs-infografia.webp" alt="Gráfico de barras con las ofertas y los montos adjudicados en las dos últimas licitaciones de plazos fijos UVA del FGS: en octubre, ofertas por $246.000 millones y $200.000 millones adjudicados; en noviembre, ofertas por $273.000 millones y $200.000 millones adjudicados. Al costado, las condiciones de los créditos: tasa máxima UVA + 7,5% TNA, hasta 150.000 UVA, plazo mínimo de 15 años y 90 días para que los bancos presten los fondos." width="1600" height="900" style="max-width:100%;height:auto" />
+<figcaption>Resultado de la segunda y la tercera licitación de plazos fijos UVA del FGS con destino a vivienda. Fuente: BCRA, Comunicados 51235 y 51241 y Comunicación B 13258. Elaboración Calculalo, con datos del BCRA.</figcaption>
+</figure>
 
 ## ¿Cuánto da la cuota? Un ejemplo
 

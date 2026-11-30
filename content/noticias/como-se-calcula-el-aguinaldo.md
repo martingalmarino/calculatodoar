@@ -5,14 +5,14 @@ slug: como-se-calcula-el-aguinaldo
 tipo: guia
 categoria: laboral
 fechaPublicacion: "2026-11-12"
-fechaActualizacion: "2026-11-12"
+fechaActualizacion: "2026-11-30"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
   src: /noticias/imagenes/como-se-calcula-el-aguinaldo-16x9.webp
-  alt: "Infografía de un ejemplo ficticio para calcular el aguinaldo: mejor sueldo del semestre de $1.200.000, la mitad ($600.000) y la parte proporcional de 122 días sobre 184, que da un bruto de $397.826,09 y $330.195,65 en mano tras el 17% de aportes. Abajo, la comparación con el divisor de 180 días, que en el mismo caso da $406.666,67: $8.840,58 más. La ley no fija el divisor. El vencimiento legal es el 18 de diciembre."
-  credito: "Elaboración calculalo, con un ejemplo ficticio identificado como tal y la fórmula de la calculadora de aguinaldo, con base en la Ley de Contrato de Trabajo y la Ley 23.041."
-  epigrafe: "Pasos de un ejemplo ficticio: la mitad de la mejor remuneración del semestre y, si no se cubrió entero, la parte proporcional sobre 184 días. El vencimiento legal es el 18 de diciembre. El divisor de 180 no está fijado por la ley."
+  alt: "Empleada de un comercio de barrio, con delantal, mira un sobre cerrado junto a una ventana. Imagen ilustrativa."
+  credito: "Imagen ilustrativa"
+  epigrafe: "Una trabajadora de un comercio recibe un sobre."
   og: /noticias/imagenes/como-se-calcula-el-aguinaldo-og.webp
 calculadoraRelacionada:
   categoria: laboral
@@ -84,6 +84,11 @@ Otro ejemplo ficticio. La misma persona, con el mismo mejor sueldo de $1.200.000
 Si en ese mismo caso se dividiera por 180, el bruto subiría a $406.666,67: $8.840,58 más. No hay una norma que imponga uno u otro divisor. Conviene mirar cómo lo liquida el empleador y, si la diferencia importa, consultarlo.
 
 Los días se cuentan de corrido, desde la fecha de ingreso (o el 1° de julio, si se empezó antes) hasta la de egreso (o el 31 de diciembre). El 3 de octubre, por caso, deja 90 días hasta fin de año.
+
+<figure>
+<img src="/noticias/imagenes/como-se-calcula-el-aguinaldo-infografia.webp" alt="Infografía de un ejemplo ficticio para calcular el aguinaldo: mejor sueldo del semestre de $1.200.000, la mitad ($600.000) y la parte proporcional de 122 días sobre 184, que da un bruto de $397.826,09 y $330.195,65 en mano tras el 17% de aportes. Abajo, la comparación con el divisor de 180 días, que en el mismo caso da $406.666,67: $8.840,58 más. La ley no fija el divisor. El vencimiento legal es el 18 de diciembre." width="1600" height="900" style="max-width:100%;height:auto" />
+<figcaption>Pasos de un ejemplo ficticio: la mitad de la mejor remuneración del semestre y, si no se cubrió entero, la parte proporcional sobre 184 días. El vencimiento legal es el 18 de diciembre. El divisor de 180 no está fijado por la ley. Elaboración calculalo, con un ejemplo ficticio identificado como tal y la fórmula de la calculadora de aguinaldo, con base en la Ley de Contrato de Trabajo y la Ley 23.041.</figcaption>
+</figure>
 
 ## La estimación del sueldo de diciembre
 
