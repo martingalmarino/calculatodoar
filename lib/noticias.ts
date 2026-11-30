@@ -226,9 +226,14 @@ export function resetNoticiasCache() {
   cache = null;
 }
 
-function fechaOrden(n: Nota): string {
+/** Fecha con la que se ordena y se muestra: la de actualización si la guía se reeditó. */
+export function fechaVisible(n: Nota): string {
   if (n.tipo === "guia" && n.fechaActualizacion > n.fechaPublicacion) return n.fechaActualizacion;
   return n.fechaPublicacion;
+}
+
+function fechaOrden(n: Nota): string {
+  return fechaVisible(n);
 }
 
 /** Notas publicadas, más recientes primero. */
