@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 import { SITE } from "@/lib/content";
 
@@ -49,6 +50,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="saltar" href="#contenido">Saltar al contenido</a>
         {children}
       </body>
+      <Script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6771833588582297"
+        crossOrigin="anonymous"
+        strategy="afterInteractive"
+      />
     </html>
   );
 }
