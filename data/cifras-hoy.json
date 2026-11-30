@@ -1,0 +1,56 @@
+[
+  {
+    "id": "inflacion",
+    "valor": "2,2%",
+    "detalle": "Inflación de octubre · INDEC",
+    "enlace": "Actualizar un monto",
+    "href": "/finanzas/inflacion/",
+    "nota": "inflacion-octubre-2026-indec",
+    "cita": "2,2%"
+  },
+  {
+    "id": "smvm",
+    "valor": "$406.400",
+    "detalle": "Salario mínimo desde el 1/12",
+    "enlace": "Calcular sueldo neto",
+    "href": "/laboral/sueldo-neto/",
+    "nota": "salario-minimo-vital-y-movil-diciembre-2026",
+    "cita": "$406.400"
+  },
+  {
+    "id": "aguinaldo",
+    "valor": "18/12",
+    "detalle": "Vence el aguinaldo",
+    "enlace": "Calcular aguinaldo",
+    "href": "/laboral/aguinaldo/",
+    "nota": "como-se-calcula-el-aguinaldo",
+    "cita": "18 de diciembre"
+  },
+  {
+    "id": "arca",
+    "valor": "2,75%",
+    "detalle": "Tasa mensual · plan de ARCA",
+    "enlace": "Simular cuotas",
+    "href": "/finanzas/prestamos/",
+    "nota": "arca-plan-de-pagos-deudas-octubre-2026",
+    "cita": "2,75%"
+  },
+  {
+    "id": "uva",
+    "valor": "UVA + 7,5%",
+    "detalle": "Tasa máxima · créditos FGS",
+    "enlace": "Simular un UVA",
+    "href": "/finanzas/prestamos/",
+    "nota": "creditos-hipotecarios-uva-tercera-licitacion-fgs",
+    "cita": "UVA + 7,5%"
+  },
+  {
+    "id": "dni",
+    "valor": "$20.000",
+    "detalle": "DNI regular · RENAPER",
+    "enlace": "Leer la nota",
+    "href": "/noticias/dni-nuevas-tarifas-renaper/",
+    "nota": "dni-nuevas-tarifas-renaper",
+    "cita": "$20.000"
+  }
+]

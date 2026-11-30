@@ -19,9 +19,11 @@ const sourceSans = localFont({
 const sourceSerif = localFont({
   src: [
     { path: "./fonts/SourceSerif4-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/SourceSerif4-latin-400-italic.woff2", weight: "400", style: "italic" },
     { path: "./fonts/SourceSerif4-latin-600.woff2", weight: "600", style: "normal" },
     { path: "./fonts/SourceSerif4-latin-700.woff2", weight: "700", style: "normal" },
     { path: "./fonts/SourceSerif4-latin-ext-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/SourceSerif4-latin-ext-400-italic.woff2", weight: "400", style: "italic" },
     { path: "./fonts/SourceSerif4-latin-ext-600.woff2", weight: "600", style: "normal" },
     { path: "./fonts/SourceSerif4-latin-ext-700.woff2", weight: "700", style: "normal" },
   ],
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
   },
   openGraph: { siteName: "calculalo", locale: "es_AR", type: "website" },
 };
-export const viewport: Viewport = { themeColor: "#0B4F5B" };
+export const viewport: Viewport = { themeColor: "#F8E9DC" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

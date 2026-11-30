@@ -1,0 +1,46 @@
+{
+  "kicker": "Diciembre",
+  "titulo": "Las cuentas de fin de año",
+  "intro": "Lo que cambia este mes, con la calculadora para sacar tu número.",
+  "fichas": [
+    {
+      "categoria": "laboral",
+      "slug": "aguinaldo",
+      "cuando": "Vence el 18/12",
+      "nota": "como-se-calcula-el-aguinaldo",
+      "cita": "18 de diciembre"
+    },
+    {
+      "categoria": "laboral",
+      "slug": "vacaciones",
+      "cuando": "Al 31/12",
+      "nota": "como-se-calculan-las-vacaciones",
+      "cita": "31 de diciembre"
+    },
+    {
+      "categoria": "laboral",
+      "slug": "sueldo-neto",
+      "cuando": "Desde el 1/12",
+      "nota": "salario-minimo-vital-y-movil-diciembre-2026",
+      "cita": "1 de diciembre"
+    },
+    {
+      "categoria": "laboral",
+      "slug": "costo-laboral",
+      "cuando": "Desde el 1/12",
+      "nota": "fondo-de-asistencia-laboral-arranca-en-diciembre",
+      "cita": "1 de diciembre"
+    },
+    {
+      "categoria": "laboral",
+      "slug": "liquidacion-final"
+    },
+    {
+      "categoria": "hogar",
+      "slug": "combustible",
+      "cuando": "1 ene 2027",
+      "nota": "impuesto-combustibles-postergado-enero-2027",
+      "cita": "1 de enero de 2027"
+    }
+  ]
+}
