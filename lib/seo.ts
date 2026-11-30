@@ -86,6 +86,7 @@ export function breadcrumbNota(nota: Nota) {
   return breadcrumb([
     { nombre: "Inicio", href: "/" },
     { nombre: "Noticias", href: PORTADA_NOTICIAS.path },
+    { nombre: CATEGORIA_LABEL[nota.categoria], href: `${PORTADA_NOTICIAS.path}?categoria=${nota.categoria}` },
     { nombre: nota.titulo, href: urlNota(nota.slug) },
   ]);
 }

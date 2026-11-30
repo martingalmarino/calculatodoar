@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
 import { PortadaNoticias } from "@/components/noticias/PortadaNoticias";
+import { breadcrumb } from "@/lib/seo";
 import { SITE } from "@/lib/content";
 import {
   filtrarNotas,
@@ -45,6 +47,11 @@ export default async function NoticiasPaginaN({ params, searchParams }: P) {
 
   return (
     <>
+      <JsonLd data={breadcrumb([
+        { nombre: "Inicio", href: "/" },
+        { nombre: "Noticias", href: "/noticias/" },
+        { nombre: `Página ${pagina}`, href: `/noticias/pagina-${pagina}/` },
+      ])} />
       <Header actual="noticias" />
       <main id="contenido">
         <PortadaNoticias pagina={pagina} filtro={filtro} />

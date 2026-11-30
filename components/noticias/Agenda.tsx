@@ -1,19 +1,29 @@
-import { AGENDA, AGENDA_AYUDA, AGENDA_FUENTE } from "@/lib/agenda";
+import { AGENDA_AYUDA, AGENDA_FUENTE } from "@/lib/agenda";
+import { agendaFinDeAno } from "@/lib/revista";
 
-export function Agenda() {
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+export function Agenda({ hoy }: { hoy: string }) {
+  const items = agendaFinDeAno(hoy);
+  if (items.length === 0) return null;
   return (
-    <aside className="agenda" aria-labelledby="agenda-titulo">
-      <h2 id="agenda-titulo">Agenda</h2>
-      <p className="ayuda-agenda">{AGENDA_AYUDA}</p>
+    <section className="agenda-not" aria-labelledby="agenda-titulo">
+      <div className="rotulo-sec chico"><h2 id="agenda-titulo">Para agendar</h2></div>
       <ol>
-        {AGENDA.map((item) => (
-          <li key={item.fecha}>
-            <time className="cuando" dateTime={item.fecha}>{item.cuando}</time>
-            <p>{item.texto}</p>
-          </li>
-        ))}
+        {items.map((item) => {
+          const [, m, d] = item.fecha.split("-");
+          return (
+            <li key={item.fecha}>
+              <time className="cuando" dateTime={item.fecha}>
+                {Number(d)}<small>{MESES[Number(m) - 1]}</small>
+              </time>
+              <p>{item.texto}</p>
+            </li>
+          );
+        })}
       </ol>
-      <p className="fuente-agenda">{AGENDA_FUENTE}</p>
-    </aside>
+      <p className="fuente">{AGENDA_AYUDA}</p>
+      <p className="fuente">{AGENDA_FUENTE}</p>
+    </section>
   );
 }
