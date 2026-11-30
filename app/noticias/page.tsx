@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PortadaNoticias } from "@/components/noticias/PortadaNoticias";
 import { SITE } from "@/lib/content";
 import { getNotasPublicadas, parseFiltroNoticias } from "@/lib/noticias";
-import { PORTADA_NOTICIAS, collectionNoticias } from "@/lib/seo";
+import { PORTADA_NOTICIAS, breadcrumb, collectionNoticias } from "@/lib/seo";
 
 export function generateMetadata(): Metadata {
   const tapa = getNotasPublicadas()[0];
@@ -42,6 +42,7 @@ export default async function NoticiasPage({ searchParams }: { searchParams: SP 
   return (
     <>
       <JsonLd data={collectionNoticias()} />
+      <JsonLd data={breadcrumb([{ nombre: "Inicio", href: "/" }, { nombre: "Noticias", href: "/noticias/" }])} />
       <Header actual="noticias" />
       <main id="contenido">
         <PortadaNoticias pagina={1} filtro={filtro} />
