@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import Script from "next/script";
 import "./globals.css";
 import { SITE } from "@/lib/content";
 
@@ -40,22 +39,26 @@ export const metadata: Metadata = {
     google: "7IkZLr0lyGrOaWMNt4lmqbWrdTH2iad28H_5w3dfPsY",
   },
   openGraph: { siteName: "calculalo", locale: "es_AR", type: "website" },
+  other: {
+    "google-adsense-account": "ca-pub-6771833588582297",
+  },
 };
 export const viewport: Viewport = { themeColor: "#F8E9DC" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es-AR" className={`${sourceSans.variable} ${sourceSerif.variable}`}>
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6771833588582297"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body>
         <a className="saltar" href="#contenido">Saltar al contenido</a>
         {children}
       </body>
-      <Script
-        async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6771833588582297"
-        crossOrigin="anonymous"
-        strategy="afterInteractive"
-      />
     </html>
   );
 }
