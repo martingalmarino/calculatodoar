@@ -12,7 +12,7 @@ const cerca = (a: number, b: number) => assert.ok(Math.abs(a - b) < 0.01, `${a} 
 test("sueldo neto: con y sin tope ANSES", () => {
   cerca(calcularSueldoNeto({ bruto: 1_500_000, noRemunerativo: 0, cuotaSindical: 0 }, pSueldo).neto, 1_245_000);
   const r = calcularSueldoNeto({ bruto: 6_000_000, noRemunerativo: 0, cuotaSindical: 0 }, pSueldo);
-  cerca(r.neto, 5_173_513.49);
+  cerca(r.neto, 5_155_578.73);
   assert.equal(r.superaTope, true);
 });
 
@@ -210,7 +210,7 @@ test("casas particulares: escalas, aportes, zona, antigüedad y SAC", async () =
   assert.equal(diasVacacionesArt29(21, pCasas.vacaciones.tramos), 35);
 });
 
-test("asignaciones familiares: AAFF, AUH y monotributo (Res. 303/2026)", async () => {
+test("asignaciones familiares: AAFF, AUH y monotributo (Res. 328/2026)", async () => {
   const { calcularAsignaciones } = await import("../lib/calc/asignaciones");
   const { pAsignaciones } = await import("../lib/params");
   const { asignacionesFamiliares } = await import("../lib/data");
@@ -230,10 +230,10 @@ test("asignaciones familiares: AAFF, AUH y monotributo (Res. 303/2026)", async (
 
   const r1 = calcularAsignaciones({ ...base, igf: 1_000_000, hijos: 1 }, pAsignaciones);
   assert.equal(r1.ok, true);
-  if (r1.ok) cerca(r1.totalMensual, 79_816);
+  if (r1.ok) cerca(r1.totalMensual, 81_549);
 
   const r2 = calcularAsignaciones({ ...base, igf: 1_500_000, hijos: 1 }, pAsignaciones);
-  if (r2.ok) cerca(r2.totalMensual, 53_841);
+  if (r2.ok) cerca(r2.totalMensual, 55_010);
 
   const r3 = calcularAsignaciones({ ...base, igf: 7_000_000, hijos: 1 }, pAsignaciones);
   if (r3.ok) {
@@ -242,49 +242,49 @@ test("asignaciones familiares: AAFF, AUH y monotributo (Res. 303/2026)", async (
   }
 
   const r4 = calcularAsignaciones({ ...base, igf: 1_000_000, hijos: 2 }, pAsignaciones);
-  if (r4.ok) cerca(r4.totalMensual, 159_632);
+  if (r4.ok) cerca(r4.totalMensual, 163_098);
 
   const r5 = calcularAsignaciones({ ...base, zona: "zona2", igf: 1_000_000, hijos: 1 }, pAsignaciones);
-  if (r5.ok) cerca(r5.totalMensual, 172_096);
+  if (r5.ok) cerca(r5.totalMensual, 175_831);
 
   const r6 = calcularAsignaciones({ ...base, igf: 2_500_000, hijos: 0, hijosDiscapacidad: 1 }, pAsignaciones);
-  if (r6.ok) cerca(r6.totalMensual, 116_026);
+  if (r6.ok) cerca(r6.totalMensual, 118_544);
 
   const r7 = calcularAsignaciones({ ...base, igf: 2_000_000, hijos: 1, ayudaEscolar: true }, pAsignaciones);
   if (r7.ok) {
-    cerca(r7.totalMensual, 32_566);
+    cerca(r7.totalMensual, 33_273);
     cerca(r7.lineasAnuales[0]!.monto, 55_672);
   }
 
   const r8 = calcularAsignaciones({ ...base, igf: 5_000_000, hijos: 0, nacimiento: true }, pAsignaciones);
-  if (r8.ok) cerca(r8.lineasUnicas[0]!.monto, 93_035);
+  if (r8.ok) cerca(r8.lineasUnicas[0]!.monto, 95_054);
 
   const auh = calcularAsignaciones({
     ...base, regimen: "auh", igf: 0, hijos: 1,
   }, pAsignaciones);
   if (auh.ok && auh.auh) {
-    cerca(auh.totalMensual, 159_611);
-    cerca(auh.auh.cobroMensual, 127_688.80);
-    cerca(auh.auh.retenido, 31_922.20);
+    cerca(auh.totalMensual, 163_075);
+    cerca(auh.auh.cobroMensual, 130_460);
+    cerca(auh.auh.retenido, 32_615);
   }
 
   const auhD = calcularAsignaciones({
     ...base, regimen: "auh", igf: 0, hijos: 0, hijosDiscapacidad: 1,
   }, pAsignaciones);
   if (auhD.ok && auhD.auh) {
-    cerca(auhD.totalMensual, 519_704);
-    cerca(auhD.auh.cobroMensual, 415_763.20);
+    cerca(auhD.totalMensual, 530_982);
+    cerca(auhD.auh.cobroMensual, 424_785.60);
   }
 
   const auhZ1 = calcularAsignaciones({
     ...base, regimen: "auh", zona: "zona1", igf: 0, hijos: 1,
   }, pAsignaciones);
-  if (auhZ1.ok && auhZ1.auh) cerca(auhZ1.auh.cobroMensual, 165_996);
+  if (auhZ1.ok && auhZ1.auh) cerca(auhZ1.auh.cobroMensual, 169_598.40);
 
   const monoA = calcularAsignaciones({
     ...base, regimen: "monotributo", igf: 0, hijos: 1, categoriaMono: "A",
   }, pAsignaciones);
-  if (monoA.ok) cerca(monoA.totalMensual, 79_816);
+  if (monoA.ok) cerca(monoA.totalMensual, 81_549);
 
   const monoH = calcularAsignaciones({
     ...base, regimen: "monotributo", igf: 0, hijos: 1, categoriaMono: "H-K",
@@ -294,7 +294,7 @@ test("asignaciones familiares: AAFF, AUH y monotributo (Res. 303/2026)", async (
   const monoHD = calcularAsignaciones({
     ...base, regimen: "monotributo", igf: 0, hijos: 0, hijosDiscapacidad: 1, categoriaMono: "H-K",
   }, pAsignaciones);
-  if (monoHD.ok) cerca(monoHD.totalMensual, 116_026);
+  if (monoHD.ok) cerca(monoHD.totalMensual, 118_544);
 
   const topeInt = calcularAsignaciones({
     ...base, igf: 1_000_000, hijos: 1, integranteSuperaTope: true,
@@ -304,7 +304,7 @@ test("asignaciones familiares: AAFF, AUH y monotributo (Res. 303/2026)", async (
   const topeIntDisc = calcularAsignaciones({
     ...base, igf: 1_000_000, hijos: 0, hijosDiscapacidad: 1, integranteSuperaTope: true,
   }, pAsignaciones);
-  if (topeIntDisc.ok) cerca(topeIntDisc.totalMensual, 259_864);
+  if (topeIntDisc.ok) cerca(topeIntDisc.totalMensual, 265_504);
 });
 
 test("costo alquilar: sellos CABA/PBA/Córdoba y totales de entrada", async () => {
@@ -380,7 +380,7 @@ test("retención ganancias: opción a SAC (RG 4003) y tope ANSES único", async 
   const { calcularRetencionGanancias } = await import("../lib/calc/retencionGanancias");
   const { pRetencion } = await import("../lib/params");
   assert.equal(pRetencion.topeAnsesUnico, true);
-  assert.equal(pRetencion.baseImponibleMaxima, 4_861_685.38);
+  assert.equal(pRetencion.baseImponibleMaxima, 4_967_183.95);
 
   const base = {
     conyuge: false,
@@ -397,10 +397,10 @@ test("retención ganancias: opción a SAC (RG 4003) y tope ANSES único", async 
   }, pRetencion);
   assert.equal(A.ok, true);
   if (A.ok) {
-    cerca(A.retencion, 475_271.67);
-    cerca(A.impuestoAcum, 2_076_111.03);
-    cerca(A.impuestoMesAnterior, 1_600_839.36);
-    cerca(A.netoAprox, 6_698_241.82);
+    cerca(A.retencion, 471_864.07);
+    cerca(A.impuestoAcum, 2_069_295.82);
+    cerca(A.impuestoMesAnterior, 1_597_431.75);
+    cerca(A.netoAprox, 6_683_714.66);
   }
 
   const B = calcularRetencionGanancias({
@@ -419,7 +419,7 @@ test("retención ganancias: opción a SAC (RG 4003) y tope ANSES único", async 
   }, pRetencion);
   if (C.ok) {
     cerca(C.retencion, 58_504.11);
-    cerca(C.impuestoAcum, 1_600_839.36);
+    cerca(C.impuestoAcum, 1_597_431.75);
   }
 
   const D = calcularRetencionGanancias({
@@ -436,8 +436,8 @@ test("retención ganancias: opción a SAC (RG 4003) y tope ANSES único", async 
     sacJunio: true, sacEsteMes: true, importeSac: 8_000_000, hijos: 1,
   }, pRetencion);
   if (E.ok) {
-    cerca(E.retencion, 2_442_891.29);
-    cerca(E.impuestoAcum, 16_315_993.25);
-    cerca(E.netoAprox, 12_730_622.20);
+    cerca(E.retencion, 2_431_039.41);
+    cerca(E.impuestoAcum, 16_240_667.26);
+    cerca(E.netoAprox, 12_724_539.32);
   }
 });

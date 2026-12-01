@@ -193,7 +193,7 @@ export const CALCULADORAS: Calculadora[] = [
     title: "Calculadora de asignaciones familiares y AUH",
     description: "Calculá la asignación por hijo, la AUH y la ayuda escolar con los topes y montos de ANSES vigentes. Indicá ingresos, zona y cantidad de hijos.",
     h1: "Calculadora de asignaciones familiares y AUH",
-    intro: "Elegí si cobrás asignaciones como trabajador en relación de dependencia, si sos titular de la AUH o si estás en el monotributo. La cuenta usa las tablas de la Resolución ANSES 303/2026, para haberes de noviembre de 2026.",
+    intro: "Elegí si cobrás asignaciones como trabajador en relación de dependencia, si sos titular de la AUH o si estás en el monotributo. La cuenta usa las tablas de la Resolución ANSES 328/2026, para haberes de diciembre de 2026.",
     formula: "Se busca el tramo de ingreso del grupo familiar (o la categoría, en el monotributo) en la tabla del anexo y se multiplica por la cantidad de hijos. En la AUH se muestra el 80% de cobro mensual y el 20% que queda retenido hasta acreditar los requisitos.",
     sinonimos: ["auh", "asignacion universal", "asignacion por hijo", "ayuda escolar", "asignaciones anses"],
     faq: [
