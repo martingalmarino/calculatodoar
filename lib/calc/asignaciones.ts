@@ -126,7 +126,7 @@ function calcAaff(
   const excluidoPorIgf = igf > p.topeIgf;
 
   if (excluidoPorIntegrante) {
-    mensajes.push(`No corresponde (salvo hijo con discapacidad): algún integrante supera $${p.topePorIntegrante.toLocaleString("es-AR")} (Res. 303/2026 art. 4°).`);
+    mensajes.push(`No corresponde (salvo hijo con discapacidad): algún integrante supera $${p.topePorIntegrante.toLocaleString("es-AR")} (Res. 328/2026 art. 4°).`);
   }
   if (excluidoPorIgf) {
     mensajes.push(`No corresponde: el IGF supera el tope de $${p.topeIgf.toLocaleString("es-AR")}.`);

@@ -55,7 +55,7 @@ const casos = [
   {
     url: "/impuestos/retencion-ganancias/",
     fills: [["#bruto", "4000000"]],
-    espera: (t) => cerca(num(t), 475_271.67, 0.02),
+    espera: (t) => cerca(num(t), 471_864.07, 0.02),
   },
   { url: "/impuestos/monotributo/", fills: [["#fact", "20000000"]], espera: (t) => cerca(num(t), 66_020.12, 0.02) },
   { url: "/impuestos/iva/", fills: [["#monto", "10000"]], espera: (t) => cerca(num(t), 12_100) },
@@ -86,7 +86,7 @@ const casos = [
   {
     url: "/laboral/asignaciones-familiares/",
     fills: [["#igf", "1000000"], ["#hijos", "1"]],
-    espera: (t) => cerca(num(t), 79_816, 0.02),
+    espera: (t) => cerca(num(t), 81_549, 0.02),
   },
   {
     url: "/finanzas/costo-alquilar/",

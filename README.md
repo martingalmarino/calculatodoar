@@ -47,7 +47,7 @@ Para sumar una calculadora: agregá su entrada en `lib/content.ts`, su módulo e
 
 ### Sueldo neto: `/laboral/sueldo-neto/`
 Neto = bruto − 17% × mín(bruto, tope ANSES) + no remunerativo − cuota sindical. Aportes: 11% de jubilación (Ley 24.241), 3% de PAMI (Ley 19.032) y 3% de obra social (Ley 23.660).
-El tope sale de `data/anses-topes.json` (Res. ANSES 304/2026, devengado de noviembre de 2026). **Solo hay topes desde noviembre de 2026**, así que el selector de mes ofrece solo esos períodos y avisa que no sirve para meses anteriores.
+El tope sale de `data/anses-topes.json` (Res. ANSES 327/2026, devengado de diciembre de 2026; también está cargado noviembre). **Solo hay topes desde noviembre de 2026**, así que el selector de mes ofrece solo esos períodos y avisa que no sirve para meses anteriores.
 
 ### Aguinaldo (SAC): `/laboral/aguinaldo/`
 SAC = mejor remuneración ÷ 2 × días trabajados ÷ días reales del semestre (181 o 182 en el primero, 184 en el segundo). La ley no fija un divisor; el texto de la página lo aclara.

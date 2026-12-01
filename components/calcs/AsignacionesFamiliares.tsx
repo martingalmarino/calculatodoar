@@ -148,7 +148,7 @@ export default function AsignacionesFamiliares() {
             label={`Algún integrante supera ${pesos(pAsignaciones.topePorIntegrante)}`}
             checked={topeIntegrante}
             onChange={setTopeIntegrante}
-            ayuda="Art. 4° Res. 303/2026. No aplica a hijo con discapacidad ni a la AUH."
+            ayuda="Art. 4° Res. 328/2026. No aplica a hijo con discapacidad ni a la AUH."
           />
         )}
       </form>
@@ -174,7 +174,7 @@ export default function AsignacionesFamiliares() {
             <>
               {pAsignaciones.notaIgf}{" "}
               {r.mensajes.length > 0 ? r.mensajes.join(" ") : null}{" "}
-              Vigencia: haberes de noviembre de 2026 (Res. ANSES 303/2026).
+              Vigencia: haberes de diciembre de 2026 (Res. ANSES 328/2026).
             </>
           }
         />
