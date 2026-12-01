@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FechasBanda, FechaColumna } from "@/components/fecha-viva";
 import { AguinaldoMomento } from "@/components/home/AguinaldoMomento";
-import { AGENDA_AYUDA } from "@/lib/agenda";
+import { hoyDelRender } from "@/lib/hoy-server";
 import {
   CATEGORIAS,
   calcsDe,
@@ -13,7 +14,7 @@ import {
   type CategoriaSlug,
 } from "@/lib/content";
 import { pAguinaldo } from "@/lib/params";
-import { fechaRevista, hoyISO, partesFecha } from "@/lib/format";
+import { fechaRevista } from "@/lib/format";
 import {
   CATEGORIA_LABEL,
   TIPO_LABEL,
@@ -37,7 +38,6 @@ import {
 
 const ORDEN: CategoriaSlug[] = ["laboral", "finanzas", "impuestos", "hogar"];
 const ANTES_BANDA = new Set<CategoriaSlug>(["laboral"]);
-const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
 const MAS: Record<CategoriaSlug, string> = {
   laboral: "Noticias laborales",
@@ -188,7 +188,7 @@ function Costado({ notas }: { notas: Nota[] }) {
   );
 }
 
-function LoUltimo({ notas, hoy }: { notas: Nota[]; hoy: string }) {
+function LoUltimo({ notas }: { notas: Nota[] }) {
   if (notas.length === 0) return null;
   return (
     <section aria-labelledby="ult-t">
@@ -199,10 +199,9 @@ function LoUltimo({ notas, hoy }: { notas: Nota[]; hoy: string }) {
       <ol className="rio">
         {notas.map((n) => {
           const iso = fechaVisible(n);
-          const f = partesFecha(iso, hoy);
           return (
             <li key={n.slug}>
-              <time dateTime={iso}>{f.diaMes}<span>{f.detalle}</span></time>
+              <FechaColumna iso={iso} />
               <div className="f">
                 <div>
                   <Volanta nota={n} />
@@ -336,10 +335,10 @@ function SeccionTema({ cat, notas }: { cat: Categoria; notas: Nota[] }) {
   );
 }
 
-function Banda({ hoy }: { hoy: string }) {
-  const fechas = agendaFinDeAno(hoy);
+function Banda() {
   const fichas = fichasFinDeAno();
-  if (fichas.length === 0 && fechas.length === 0) return null;
+  const hayAgenda = agendaFinDeAno(hoyDelRender()).length > 0;
+  if (fichas.length === 0 && !hayAgenda) return null;
   return (
     <section className="banda-h" id="calculadoras" aria-labelledby="fin-t">
       <div className="wrap">
@@ -347,22 +346,7 @@ function Banda({ hoy }: { hoy: string }) {
           <p className="k">{CUENTAS_FIN_DE_ANO.kicker}</p>
           <h2 id="fin-t">{CUENTAS_FIN_DE_ANO.titulo}</h2>
           <p className="i">{CUENTAS_FIN_DE_ANO.intro}</p>
-          {fechas.length > 0 ? (
-            <div className="fechas-banda">
-              <ol>
-                {fechas.map((item) => {
-                  const [, m, d] = item.fecha.split("-");
-                  return (
-                    <li key={item.fecha}>
-                      <time className="d" dateTime={item.fecha}>{Number(d)}<small>{MESES[Number(m) - 1]}</small></time>
-                      <p>{item.texto}</p>
-                    </li>
-                  );
-                })}
-              </ol>
-              <p className="fuente">{AGENDA_AYUDA}</p>
-            </div>
-          ) : null}
+          <FechasBanda />
         </div>
         {fichas.length > 0 ? (
           <ul className="fichas">
@@ -417,7 +401,6 @@ function Guias({ notas }: { notas: Nota[] }) {
 export function HomeRevista() {
   const notas = getNotasPublicadas();
   const { principal, costado, ultimas } = armarHome(notas);
-  const hoy = hoyISO();
   const secciones = ORDEN
     .map((slug) => CATEGORIAS.find((c) => c.slug === slug))
     .filter((c): c is Categoria => !!c);
@@ -436,7 +419,7 @@ export function HomeRevista() {
           </div>
         ) : null}
         <div className="ult">
-          <LoUltimo notas={ultimas} hoy={hoy} />
+          <LoUltimo notas={ultimas} />
           <aside className="rail" aria-label="Destacadas y calculadora del momento">
             <Destacadas />
             {getCalc("laboral", "aguinaldo") ? <AguinaldoMomento vence={cifraPorId("aguinaldo")?.valor} params={pAguinaldo} /> : null}
@@ -446,7 +429,7 @@ export function HomeRevista() {
           <SeccionTema key={cat.slug} cat={cat} notas={notasDeCategoria(notas, cat.slug)} />
         ))}
       </div>
-      <Banda hoy={hoy} />
+      <Banda />
       <div className="wrap">
         {despues.map((cat) => (
           <SeccionTema key={cat.slug} cat={cat} notas={notasDeCategoria(notas, cat.slug)} />

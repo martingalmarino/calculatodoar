@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Migas } from "@/components/Migas";
 import { SITE, getCalc, relacionadasDe, urlCalc } from "@/lib/content";
-import { fechaLargaAR, fechaRevista, hoyISO } from "@/lib/format";
+import { ProximoOficial } from "@/components/fecha-viva";
+import { fechaLargaAR, fechaRevista } from "@/lib/format";
+import { hoyDelRender } from "@/lib/hoy-server";
 import {
   CATEGORIA_LABEL,
   minutosLectura,
@@ -31,7 +33,7 @@ export function NotaCompleta({ nota }: { nota: Nota }) {
   const calcs = calc ? [calc, ...relacionadasDe(calc).filter((c) => c.slug !== calc.slug)].slice(0, 3) : [];
   const relacionadas = relacionadasDeNota(nota);
   const cifras = cifrasDeNota(nota);
-  const proximo = cifras ? proximoDatoOficial(hoyISO()) : null;
+  const proximo = cifras ? proximoDatoOficial(hoyDelRender()) : null;
   const migas = [
     { nombre: "Inicio", href: "/" },
     { nombre: "Noticias", href: "/noticias/" },
@@ -126,14 +128,7 @@ export function NotaCompleta({ nota }: { nota: Nota }) {
                 </div>
               </section>
             )}
-            {proximo && (
-              <section className="proximo" aria-labelledby="px-nota">
-                <p className="k" id="px-nota">Próximo dato oficial</p>
-                <span className="d"><time dateTime={proximo.hora ? `${proximo.fecha}T${proximo.hora}` : proximo.fecha}>{proximo.cuando}</time></span>
-                <p>{proximo.texto}</p>
-                <small><a href={proximo.fuenteUrl}>{proximo.fuente}</a></small>
-              </section>
-            )}
+            {proximo && <ProximoOficial id="px-nota" dato={proximo} />}
             {calcs.length > 0 && (
               <section className="herr-mod" aria-labelledby="hc-t">
                 <p className="k">Calculadoras para esta nota</p>

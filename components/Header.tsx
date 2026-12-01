@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { IconoBuscar } from "@/components/IconoBuscar";
 import { categoriasConContenido } from "@/lib/content";
-import { fechaMastil, fechaRevista, hoyISO } from "@/lib/format";
+import { FechaDelDia } from "@/components/Hoy";
+import { fechaRevista } from "@/lib/format";
 import { fechaVisible, getNotasPublicadas } from "@/lib/noticias";
 
 export function Header({ actual }: { actual?: string }) {
-  const hoy = hoyISO();
   const ultima = getNotasPublicadas()[0];
   const act = ultima ? fechaVisible(ultima) : undefined;
   const cats = categoriasConContenido();
@@ -14,7 +14,7 @@ export function Header({ actual }: { actual?: string }) {
     <header className="sitio">
       <div className="franja">
         <div className="wrap">
-          <p><time dateTime={hoy}>{fechaMastil(hoy)}</time></p>
+          <p><FechaDelDia /></p>
           <nav aria-label="Accesos">
             <Link className="ocu" href="/noticias/">Noticias</Link>
             <Link className="ocu" href="/noticias/?tipo=guia">Guías</Link>

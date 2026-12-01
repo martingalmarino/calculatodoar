@@ -1,11 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MoneyInput } from "../MoneyInput";
 import { Campo, Check, Seg } from "../Campos";
 import { Resultado } from "../Resultado";
 import { calcularPrestamoPersonal, calcularPrestamoUVA } from "@/lib/calc/prestamo";
 import { rangoUVA } from "@/lib/data";
 import { pPrestamo } from "@/lib/params";
+import { hoyISO } from "@/lib/fecha";
 import { fechaAR, parsePesos, pct, pesos, pesos0 } from "@/lib/format";
 
 type Modo = "personal" | "uva";
@@ -13,11 +14,11 @@ type Modo = "personal" | "uva";
 const rem = pPrestamo.remInflacion12m;
 const remMensual = rem ? (1 + rem.valor / 100) ** (1 / 12) - 1 : 0.01657;
 const fmt = (n: number, d = 2) => n.toLocaleString("es-AR", { maximumFractionDigits: d, minimumFractionDigits: Math.min(d, 2) });
-const hoyISO = () => {
-  const d = new Date();
-  const iso = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())).toISOString().slice(0, 10);
-  return iso > rangoUVA.ultima ? rangoUVA.ultima : iso < rangoUVA.primera ? rangoUVA.primera : iso;
-};
+function fechaDesembolso(iso = hoyISO()): string {
+  if (iso > rangoUVA.ultima) return rangoUVA.ultima;
+  if (iso < rangoUVA.primera) return rangoUVA.primera;
+  return iso;
+}
 
 function Cuadro({ filas, uva }: { filas: { n: number; interes: number; amortizacion: number; cuota: number; saldo: number; iva?: number; cuotaConIva?: number }[]; uva?: boolean }) {
   const primeras = filas.slice(0, 12);
@@ -73,7 +74,11 @@ export default function Prestamos() {
   const [cuotas, setCuotas] = useState("12");
   const [cft, setCft] = useState("");
   const [iva, setIva] = useState(true);
-  const [fecha, setFecha] = useState(hoyISO());
+  const fechaTocada = useRef(false);
+  const [fecha, setFecha] = useState(fechaDesembolso);
+  useEffect(() => {
+    if (!fechaTocada.current) setFecha(fechaDesembolso());
+  }, []);
   const [tnaUva, setTnaUva] = useState("4,5");
   const [cuotasUva, setCuotasUva] = useState("240");
   const [infl, setInfl] = useState(fmt(remMensual * 100, 3).replace(".", ","));
@@ -124,7 +129,7 @@ export default function Prestamos() {
         ) : (
           <>
             <Campo id="fecha" label="Fecha de desembolso" ayuda={`Serie UVA: ${fechaAR(rangoUVA.primera)} a ${fechaAR(rangoUVA.ultima)}.`}>
-              <input id="fecha" type="date" min={rangoUVA.primera} max={rangoUVA.ultima} value={fecha} onChange={(e) => setFecha(e.target.value)} />
+              <input id="fecha" type="date" min={rangoUVA.primera} max={rangoUVA.ultima} value={fecha} onChange={(e) => { fechaTocada.current = true; setFecha(e.target.value); }} />
             </Campo>
             {uvaDes != null && (
               <p className="ayuda" style={{ marginTop: 0 }}>UVA del {fechaAR(fecha)}: {fmt(uvaDes, 2)} (BCRA).</p>

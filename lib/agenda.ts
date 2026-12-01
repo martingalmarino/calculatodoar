@@ -28,3 +28,8 @@ export const AGENDA_FUENTE =
 
 export const AGENDA_AYUDA =
   "Fechas confirmadas en normas o calendarios oficiales. No incluimos plazos que no estén verificados.";
+
+/** Ítems de la agenda oficial que todavía no pasaron, según la fecha ISO de hoy. */
+export function agendaFinDeAno(hoy: string): ItemAgenda[] {
+  return AGENDA.filter((a) => a.fecha >= hoy);
+}
