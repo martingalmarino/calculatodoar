@@ -34,7 +34,9 @@ import RetencionGanancias from "@/components/calcs/RetencionGanancias";
 import { CALCULADORAS, SITE, getCalc, getCategoria, relacionadasDe, urlCalc, type CalcSlug } from "@/lib/content";
 import { EJEMPLOS } from "@/lib/ejemplos";
 import { PROCEDENCIA } from "@/lib/data";
-import { fechaAR, fechaRevista, hoyISO } from "@/lib/format";
+import { RelojVencimiento } from "@/components/fecha-viva";
+import { fechaAR, fechaRevista } from "@/lib/format";
+import { hoyDelRender } from "@/lib/hoy-server";
 import { cifrasDeCuenta, guiaDe, normaDe, notasDeCalculadora, vencimientoDe } from "@/lib/calc-pagina";
 import { CATEGORIA_LABEL, TIPO_LABEL, fechaVisible, minutosLectura, miniaturaNota, urlNota, type Nota } from "@/lib/noticias";
 import { breadcrumb, dateModifiedDe, faqPage, webApp } from "@/lib/seo";
@@ -89,7 +91,7 @@ export default async function CalcPage({ params }: P) {
   const norma = normaDe(c.slug);
   const cifras = cifrasDeCuenta(c.slug);
   const guia = guiaDe(c.slug);
-  const vencimiento = vencimientoDe(c.slug, hoyISO());
+  const vencimiento = vencimientoDe(c.slug, hoyDelRender());
   const notas = notasDeCalculadora(c.slug, c.categoria, guia?.slug);
   const relacionadas = relacionadasDe(c);
   return (
@@ -120,12 +122,7 @@ export default async function CalcPage({ params }: P) {
             {(guia || vencimiento) && (
               <aside className="contexto" aria-label="Contexto de la cuenta">
                 {vencimiento && (
-                  <div className="reloj">
-                    <p className="k">{vencimiento.norma}</p>
-                    <span className="d">{vencimiento.cantidad}</span>
-                    <p>{vencimiento.cuando}</p>
-                    <small>{vencimiento.nota}</small>
-                  </div>
+                  <RelojVencimiento iso={vencimiento.iso} cuando={vencimiento.cuando} norma={vencimiento.norma} nota={vencimiento.nota} />
                 )}
                 {guia && (
                   <article className="ctx-nota">

@@ -1,21 +1,22 @@
-import { AGENDA_AYUDA, AGENDA_FUENTE } from "@/lib/agenda";
-import { agendaFinDeAno } from "@/lib/revista";
+"use client";
 
-const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+import { useHoy } from "@/components/Hoy";
+import { AGENDA_AYUDA, AGENDA_FUENTE, agendaFinDeAno } from "@/lib/agenda";
+import { diaYMesCorto } from "@/lib/fecha";
 
-export function Agenda({ hoy }: { hoy: string }) {
-  const items = agendaFinDeAno(hoy);
+export function Agenda() {
+  const items = agendaFinDeAno(useHoy());
   if (items.length === 0) return null;
   return (
     <section className="agenda-not" aria-labelledby="agenda-titulo">
       <div className="rotulo-sec chico"><h2 id="agenda-titulo">Para agendar</h2></div>
       <ol>
         {items.map((item) => {
-          const [, m, d] = item.fecha.split("-");
+          const { dia, mes } = diaYMesCorto(item.fecha);
           return (
             <li key={item.fecha}>
               <time className="cuando" dateTime={item.fecha}>
-                {Number(d)}<small>{MESES[Number(m) - 1]}</small>
+                {dia}<small>{mes}</small>
               </time>
               <p>{item.texto}</p>
             </li>

@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { HoyProvider } from "@/components/Hoy";
 import { SITE } from "@/lib/content";
+import { hoyDelRender } from "@/lib/hoy-server";
 
 const sourceSans = localFont({
   src: [
@@ -57,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a className="saltar" href="#contenido">Saltar al contenido</a>
-        {children}
+        <HoyProvider inicial={hoyDelRender()}>{children}</HoyProvider>
       </body>
     </html>
   );

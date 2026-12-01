@@ -3,7 +3,7 @@
 import { AGENDA } from "./agenda";
 import type { CalcSlug, CategoriaSlug } from "./content";
 import { EJEMPLOS } from "./ejemplos";
-import { fechaAR, pct, pesos } from "./format";
+import { diasEntre, etiquetaDias, fechaAR, pct, pesos } from "./format";
 import { getNotasPublicadas, type Nota } from "./noticias";
 import {
   aguinaldo,
@@ -40,12 +40,6 @@ const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "
 function diaSemana(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
   return DIAS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
-}
-
-function diasEntre(desde: string, hasta: string): number {
-  const [y1, m1, d1] = desde.split("-").map(Number);
-  const [y2, m2, d2] = hasta.split("-").map(Number);
-  return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
 }
 
 /** Texto de norma para el sello, tomado de la procedencia que ya muestra Fuentes. */
@@ -306,7 +300,7 @@ export function vencimientoDe(slug: CalcSlug, hoy: string): VencimientoCalc | nu
   return {
     iso: item.fecha,
     dias,
-    cantidad: dias === 0 ? "Hoy" : dias === 1 ? "1 día" : `${dias} días`,
+    cantidad: etiquetaDias(dias),
     cuando: `para el ${dia} ${aguinaldo.vencimientos.segundaCuota}, cuando vence la segunda cuota.`,
     norma: "Vencimiento legal · art. 122 LCT",
     nota: "La ley no menciona la tolerancia de 4 días hábiles del art. 128.",

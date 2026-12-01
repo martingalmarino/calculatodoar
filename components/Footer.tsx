@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { IconoBuscar } from "@/components/IconoBuscar";
 import { CALCULADORAS, SITE, calcsDe, categoriasConContenido, urlCalc } from "@/lib/content";
-import { hoyISO } from "@/lib/format";
+import { AnioActual } from "@/components/Hoy";
 
 export function Footer() {
   const cats = categoriasConContenido();
-  const anio = Number(hoyISO().slice(0, 4));
 
   return (
     <footer className="pie">
@@ -44,7 +43,7 @@ export function Footer() {
         </div>
         <div className="base">
           <p>{SITE.descargo} Cada calculadora indica la norma y la fecha de los valores que usa.</p>
-          <p>© {anio} calculalo.com.ar · Redacción Calculalo</p>
+          <p>© <AnioActual /> calculalo.com.ar · Redacción Calculalo</p>
         </div>
       </div>
     </footer>

@@ -72,6 +72,8 @@ h3{font-size:1.15rem;font-weight:600}
 .franja{border-bottom:1px solid var(--regla);background:var(--cabecera);font-size:.85rem;color:var(--tinta-2)}
 .franja .wrap{display:flex;justify-content:space-between;align-items:center;min-height:36px;gap:var(--s4)}
 .franja p{margin:0}
+/* La fecha cambia de largo al pasar el día; una sola línea evita que la franja crezca. */
+.franja time{white-space:nowrap}
 .franja nav{display:flex;gap:var(--s5)}
 .franja a{color:var(--tinta);font-weight:600;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
 .franja a:hover{color:var(--acento);text-decoration:underline}

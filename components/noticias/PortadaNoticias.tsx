@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Migas } from "@/components/Migas";
 import { getCalc, urlCalc } from "@/lib/content";
-import { fechaMastil, fechaRevista, hoyISO } from "@/lib/format";
+import { ProximoOficial } from "@/components/fecha-viva";
+import { fechaMastil, fechaRevista } from "@/lib/format";
+import { hoyDelRender } from "@/lib/hoy-server";
 import {
   CATEGORIA_LABEL,
   filtrarNotas,
@@ -92,7 +94,7 @@ function Paginacion({ pagina, totalPaginas, totalNotas, mostradas, filtro }: { p
 }
 
 export function PortadaNoticias({ pagina, filtro }: { pagina: number; filtro: FiltroNoticias }) {
-  const hoy = hoyISO();
+  const hoy = hoyDelRender();
   const publicadas = getNotasPublicadas();
   const filtradas = filtrarNotas(publicadas, filtro);
   const vacioTotal = publicadas.length === 0;
@@ -221,15 +223,8 @@ export function PortadaNoticias({ pagina, filtro }: { pagina: number; filtro: Fi
                 </ol>
               </section>
             )}
-            {proximo && (
-              <section className="proximo" aria-labelledby="px-t">
-                <p className="k" id="px-t">Próximo dato oficial</p>
-                <span className="d"><time dateTime={proximo.hora ? `${proximo.fecha}T${proximo.hora}` : proximo.fecha}>{proximo.cuando}</time></span>
-                <p>{proximo.texto}</p>
-                <small><a href={proximo.fuenteUrl}>{proximo.fuente}</a></small>
-              </section>
-            )}
-            <Agenda hoy={hoy} />
+            {proximo && <ProximoOficial id="px-t" dato={proximo} />}
+            <Agenda />
             {guias.length > 0 && (
               <section className="guias-not" aria-labelledby="guias-t">
                 <div className="rotulo-sec chico"><h2 id="guias-t">Guías</h2></div>

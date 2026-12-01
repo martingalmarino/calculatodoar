@@ -1,8 +1,10 @@
 import cuentasJson from "@/data/cuentas-fin-de-ano.json";
 import cifrasJson from "@/data/cifras-hoy.json";
-import { AGENDA, type ItemAgenda } from "@/lib/agenda";
+import { agendaFinDeAno } from "@/lib/agenda";
 import { getCalc, type Calculadora, type CategoriaSlug } from "@/lib/content";
 import { getNotaPorSlug, urlNota, type Nota } from "@/lib/noticias";
+
+export { agendaFinDeAno };
 
 export type CifraHoy = {
   id: string;
@@ -53,11 +55,6 @@ export function notasDeCategoria(notas: Nota[], slug: CategoriaSlug): Nota[] {
 
 export function guiasPublicadas(notas: Nota[]): Nota[] {
   return notas.filter((n) => n.tipo === "guia");
-}
-
-/** Ítems de la agenda oficial que todavía no pasaron. */
-export function agendaFinDeAno(hoy: string): ItemAgenda[] {
-  return AGENDA.filter((a) => a.fecha >= hoy);
 }
 
 export function fichasFinDeAno(): FichaFinDeAno[] {
