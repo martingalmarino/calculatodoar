@@ -10,11 +10,11 @@ fechaActualizacion: "2026-11-30"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
-  src: /noticias/imagenes/creditos-hipotecarios-uva-tercera-licitacion-fgs-16x9.webp
-  alt: "Mujer joven con un tapado terracota, de pie en la vereda de un barrio, sostiene las llaves frente a la puerta de una casa. Imagen ilustrativa."
-  credito: "Imagen ilustrativa"
-  epigrafe: "Una persona con las llaves frente a una casa de barrio."
-  og: /noticias/imagenes/creditos-hipotecarios-uva-tercera-licitacion-fgs-og.webp
+  src: /noticias/imagenes/creditos-hipotecarios-uva-tercera-licitacion-fgs-v2-16x9.webp
+  alt: "Placa de los créditos hipotecarios UVA con fondos del FGS: tasa máxima de UVA + 7,5% nominal anual. El FGS adjudicó $200.000 millones a siete bancos y el tope por crédito es de 150.000 UVA."
+  credito: "Elaboración Calculalo, con datos del BCRA."
+  epigrafe: "Tercera licitación de plazos fijos UVA del FGS y condiciones de los créditos. Fuente: BCRA, Comunicado 51241 y Comunicación B 13258."
+  og: /noticias/imagenes/creditos-hipotecarios-uva-tercera-licitacion-fgs-v2-og.webp
 calculadoraRelacionada:
   categoria: finanzas
   slug: prestamos

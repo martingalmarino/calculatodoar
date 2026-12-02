@@ -9,11 +9,11 @@ fechaActualizacion: "2026-11-30"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
-  src: /noticias/imagenes/como-se-calcula-el-aguinaldo-16x9.webp
-  alt: "Empleada de un comercio de barrio, con delantal, mira un sobre cerrado junto a una ventana. Imagen ilustrativa."
-  credito: "Imagen ilustrativa"
-  epigrafe: "Una trabajadora de un comercio recibe un sobre."
-  og: /noticias/imagenes/como-se-calcula-el-aguinaldo-og.webp
+  src: /noticias/imagenes/como-se-calcula-el-aguinaldo-v2-16x9.webp
+  alt: "Placa de la guía del aguinaldo: es el 50% de la mejor remuneración mensual del semestre. El segundo semestre de 2026 tiene 184 días y la segunda cuota vence el 18 de diciembre."
+  credito: "Elaboración Calculalo, con base en el artículo 122 de la Ley de Contrato de Trabajo."
+  epigrafe: "Lo que fija la ley para el aguinaldo de diciembre. Fuente: Ley de Contrato de Trabajo, artículo 122."
+  og: /noticias/imagenes/como-se-calcula-el-aguinaldo-v2-og.webp
 calculadoraRelacionada:
   categoria: laboral
   slug: aguinaldo

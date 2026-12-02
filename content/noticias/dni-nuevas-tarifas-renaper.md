@@ -9,11 +9,11 @@ fechaActualizacion: "2026-11-30"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
-  src: /noticias/imagenes/dni-nuevas-tarifas-renaper-16x9.webp
-  alt: "Personas esperan sentadas en la sala de un organismo público, de espaldas a la cámara; en primer plano, un hombre sostiene una carpeta cerrada. Imagen ilustrativa."
-  credito: "Imagen ilustrativa"
-  epigrafe: "Fila de espera en un organismo público."
-  og: /noticias/imagenes/dni-nuevas-tarifas-renaper-og.webp
+  src: /noticias/imagenes/dni-nuevas-tarifas-renaper-v2-16x9.webp
+  alt: "Placa con los nuevos aranceles del DNI desde el 21 de noviembre de 2026: el regular pasa de $10.000 a $20.000; el exprés, de $26.000 a $52.000; el instantáneo, de $57.000 a $114.000."
+  credito: "Elaboración Calculalo, con datos de las resoluciones 19/2026 y 151/2026."
+  epigrafe: "Aranceles del DNI desde el 21 de noviembre de 2026. Fuente: resoluciones 19/2026 y 151/2026."
+  og: /noticias/imagenes/dni-nuevas-tarifas-renaper-v2-og.webp
 calculadoraRelacionada:
   categoria: finanzas
   slug: inflacion

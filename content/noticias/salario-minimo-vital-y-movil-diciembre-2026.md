@@ -10,11 +10,11 @@ fechaActualizacion: "2026-11-30"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
-  src: /noticias/imagenes/salario-minimo-vital-y-movil-diciembre-2026-16x9.webp
-  alt: "Hombre de mediana edad, con camisa de trabajo azul, revisa algo sobre un banco en un taller iluminado por una ventana. Imagen ilustrativa."
-  credito: "Imagen ilustrativa"
-  epigrafe: "Un trabajador en su taller."
-  og: /noticias/imagenes/salario-minimo-vital-y-movil-diciembre-2026-og.webp
+  src: /noticias/imagenes/salario-minimo-vital-y-movil-diciembre-2026-v2-16x9.webp
+  alt: "Placa del salario mínimo, vital y móvil: $406.400 por mes desde el 1 de diciembre de 2026, $2.032 por hora para jornalizados y $414.200 desde el 1 de enero de 2027."
+  credito: "Elaboración Calculalo, con datos de la Resolución 4/2026 del Consejo del Salario."
+  epigrafe: "Salario mínimo de diciembre y próximo escalón. Fuente: Resolución 4/2026 del Consejo del Salario."
+  og: /noticias/imagenes/salario-minimo-vital-y-movil-diciembre-2026-v2-og.webp
 calculadoraRelacionada:
   categoria: laboral
   slug: sueldo-neto

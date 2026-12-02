@@ -10,11 +10,11 @@ fechaActualizacion: "2026-11-30"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
-  src: /noticias/imagenes/fondo-de-asistencia-laboral-arranca-en-diciembre-16x9.webp
-  alt: "Trabajadora con delantal opera una prensa en un taller; al fondo, un compañero trabaja en otro banco. Imagen ilustrativa."
-  credito: "Imagen ilustrativa"
-  epigrafe: "Trabajo en un taller cooperativo."
-  og: /noticias/imagenes/fondo-de-asistencia-laboral-arranca-en-diciembre-og.webp
+  src: /noticias/imagenes/fondo-de-asistencia-laboral-arranca-en-diciembre-v2-16x9.webp
+  alt: "Placa del Fondo de Asistencia Laboral, que rige desde el 1 de diciembre de 2026: las mipymes aportan el 2,5% y las empresas grandes, el 1%. Hay 12 meses de carencia antes de cubrir despidos."
+  credito: "Elaboración Calculalo, con datos de la Ley 27.802, el Decreto 1228/2026 y ARCA."
+  epigrafe: "Alícuotas del Fondo de Asistencia Laboral según el tamaño del empleador. Fuente: Ley 27.802, Decreto 1228/2026 y RG de ARCA."
+  og: /noticias/imagenes/fondo-de-asistencia-laboral-arranca-en-diciembre-v2-og.webp
 calculadoraRelacionada:
   categoria: laboral
   slug: costo-laboral

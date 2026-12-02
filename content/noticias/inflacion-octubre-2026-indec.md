@@ -9,11 +9,11 @@ fechaActualizacion: "2026-11-30"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
-  src: /noticias/imagenes/inflacion-octubre-2026-indec-16x9.webp
-  alt: "Mujer recorre la verdulería de un supermercado, elige tomates y lleva un canasto de mimbre; los carteles de precios quedan fuera de foco. Imagen ilustrativa."
-  credito: "Imagen ilustrativa"
-  epigrafe: "Una compradora elige verduras en el supermercado."
-  og: /noticias/imagenes/inflacion-octubre-2026-indec-og.webp
+  src: /noticias/imagenes/inflacion-octubre-2026-indec-v2-16x9.webp
+  alt: "Placa de la inflación de octubre de 2026: 2,2% mensual según el IPC nacional del INDEC, 33,1% interanual y 26,3% acumulada en 2026."
+  credito: "Elaboración Calculalo, con datos del INDEC."
+  epigrafe: "Variación mensual, interanual y acumulada del IPC de octubre. Fuente: INDEC."
+  og: /noticias/imagenes/inflacion-octubre-2026-indec-v2-og.webp
 calculadoraRelacionada:
   categoria: finanzas
   slug: inflacion
