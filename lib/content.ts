@@ -286,7 +286,7 @@ export const CALCULADORAS: Calculadora[] = [
     intro: "Con tu facturación de los últimos 12 meses y el tipo de actividad, te decimos en qué categoría estás y cuánto vas a pagar por mes.",
     formula: "Categoría = la menor que cubre facturación, superficie, energía y alquileres; Cuota = impuesto integrado + SIPA + obra social",
     faq: [
-      { q: "¿Cuándo me tengo que recategorizar?", a: "En enero y julio, según lo facturado en los 12 meses previos." },
+      { q: "¿Cuándo me tengo que recategorizar?", a: "Hasta el 5 de febrero (por el semestre julio-diciembre) y hasta el 5 de agosto (por el semestre enero-junio), según los últimos 12 meses." },
       { q: "¿Qué pasa si supero la categoría K?", a: "Quedás excluido y pasás al régimen general." },
       { q: "¿Si estoy en relación de dependencia pago todo?", a: "No pagás SIPA ni obra social; solo el impuesto integrado." },
       { q: "¿Cuál es el tope para vender cosas muebles?", a: "Hay un precio unitario máximo por venta; la calculadora te avisa si lo superás." },

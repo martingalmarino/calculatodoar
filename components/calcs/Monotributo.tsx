@@ -22,7 +22,7 @@ export default function Monotributo() {
         <MoneyInput id="fact" label="Facturación de los últimos 12 meses" value={fact} onChange={setFact} />
         <Seg name="act" legend="Actividad" value={act} onChange={setAct} opciones={[{ v: "servicios", label: "Servicios" }, { v: "venta", label: "Venta de cosas muebles" }]} />
         <Campo id="sup" label="Superficie afectada (m²)" ayuda="0 si trabajás sin local. No se considera en ciudades de menos de 40.000 habitantes."><input id="sup" inputMode="numeric" value={sup} onChange={(e) => setSup(e.target.value.replace(/\D/g, ""))} /></Campo>
-        <Campo id="kw" label="Energía consumida en 12 meses (kW)" ayuda="0 si no tenés local."><input id="kw" inputMode="numeric" value={kw} onChange={(e) => setKw(e.target.value.replace(/\D/g, ""))} /></Campo>
+        <Campo id="kw" label="Energía consumida en 12 meses (kWh)" ayuda="0 si no tenés local."><input id="kw" inputMode="numeric" value={kw} onChange={(e) => setKw(e.target.value.replace(/\D/g, ""))} /></Campo>
         <MoneyInput id="alq" label="Alquileres devengados en 12 meses" ayuda="Del local o lugar de trabajo." value={alq} onChange={setAlq} />
         {act === "venta" && <MoneyInput id="precio" label="Precio unitario más alto que vendiste" value={precio} onChange={setPrecio} />}
         <Check id="otro" label="Ya aporto por relación de dependencia u otro régimen" checked={otro} onChange={setOtro} ayuda="En ese caso no pagás SIPA ni obra social." />
