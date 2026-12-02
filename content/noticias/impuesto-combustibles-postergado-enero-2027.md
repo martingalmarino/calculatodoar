@@ -10,11 +10,11 @@ fechaActualizacion: "2026-11-30"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
-  src: /noticias/imagenes/impuesto-combustibles-postergado-enero-2027-16x9.webp
-  alt: "Mano que sostiene una pistola de combustible en una estación de servicio; al fondo, un auto y otra persona, fuera de foco. Imagen ilustrativa."
-  credito: "Imagen ilustrativa"
-  epigrafe: "Carga de combustible en una estación de servicio."
-  og: /noticias/imagenes/impuesto-combustibles-postergado-enero-2027-og.webp
+  src: /noticias/imagenes/impuesto-combustibles-postergado-enero-2027-v2-16x9.webp
+  alt: "Placa de los impuestos a los combustibles: el Decreto 1434/2026 posterga la suba al 1 de enero de 2027. Siguen los incrementos por litro del impuesto sobre combustibles líquidos: +$10,572 en la nafta y +$9,511 en el gasoil."
+  credito: "Elaboración Calculalo, con datos de los decretos 693/2026 y 1434/2026."
+  epigrafe: "Fecha del aumento pendiente e incrementos por litro vigentes desde agosto. Son montos de impuesto, no precios de surtidor. Fuente: decretos 693/2026 y 1434/2026."
+  og: /noticias/imagenes/impuesto-combustibles-postergado-enero-2027-v2-og.webp
 calculadoraRelacionada:
   categoria: hogar
   slug: combustible

@@ -10,11 +10,11 @@ fechaActualizacion: "2026-12-01"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
-  src: /noticias/imagenes/bono-previsional-diciembre-2026-16x9.webp
-  alt: "Mujer mayor sentada en una cocina hogareña, con luz de una ventana, revisa papeles en blanco sobre una mesa de madera. Imagen ilustrativa."
-  credito: "Imagen ilustrativa"
-  epigrafe: "Una persona mayor en un ambiente doméstico."
-  og: /noticias/imagenes/bono-previsional-diciembre-2026-og.webp
+  src: /noticias/imagenes/bono-previsional-diciembre-2026-v2-16x9.webp
+  alt: "Placa con el bono previsional de diciembre de 2026: hasta $70.000 para jubilados y pensionados de ANSES. El haber mínimo de diciembre es de $453.796,70 y el tope con el bono, de $523.796,70."
+  credito: "Elaboración Calculalo, con datos del Decreto 1432/2026 y de ANSES."
+  epigrafe: "El bono de diciembre y su tope sobre el haber mínimo. Fuente: Decreto 1432/2026 y Resolución 327/2026 de ANSES."
+  og: /noticias/imagenes/bono-previsional-diciembre-2026-v2-og.webp
 calculadoraRelacionada:
   categoria: finanzas
   slug: inflacion

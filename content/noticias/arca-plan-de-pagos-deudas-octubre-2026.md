@@ -10,11 +10,11 @@ fechaActualizacion: "2026-11-30"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
-  src: /noticias/imagenes/arca-plan-de-pagos-deudas-octubre-2026-16x9.webp
-  alt: "Mujer de mediana edad, en una oficina sencilla, mira una computadora portátil con la pantalla apagada y una calculadora sobre el escritorio. Imagen ilustrativa."
-  credito: "Imagen ilustrativa"
-  epigrafe: "Una contribuyente revisa cuentas en un escritorio de trabajo."
-  og: /noticias/imagenes/arca-plan-de-pagos-deudas-octubre-2026-og.webp
+  src: /noticias/imagenes/arca-plan-de-pagos-deudas-octubre-2026-v2-16x9.webp
+  alt: "Placa con el plan de pagos de ARCA: hasta 18 cuotas para deudas vencidas hasta el 31 de octubre de 2026. El pago a cuenta es del 5% para micro y pequeñas empresas y la tasa de financiación, de 2,75% mensual."
+  credito: "Elaboración Calculalo, con datos de ARCA."
+  epigrafe: "Condiciones del plan para micro y pequeñas empresas, pequeños contribuyentes y entidades sin fines de lucro. Fuente: ARCA, RG 5875/2026 y 5924/2026."
+  og: /noticias/imagenes/arca-plan-de-pagos-deudas-octubre-2026-v2-og.webp
 calculadoraRelacionada:
   categoria: finanzas
   slug: prestamos

@@ -10,11 +10,11 @@ fechaActualizacion: "2026-12-01"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
-  src: /noticias/imagenes/anses-aumento-diciembre-2026-16x9.webp
-  alt: "Un hombre adulto camina de la mano de un chico con mochila por una vereda arbolada de un barrio, con luz de la mañana. Imagen ilustrativa."
-  credito: "Imagen ilustrativa"
-  epigrafe: "Jubilaciones, pensiones y asignaciones por hijo se actualizan con la misma movilidad mensual."
-  og: /noticias/imagenes/anses-aumento-diciembre-2026-og.webp
+  src: /noticias/imagenes/anses-aumento-diciembre-2026-v2-16x9.webp
+  alt: "Placa con el aumento de ANSES en diciembre de 2026: +2,17% de movilidad para jubilaciones, pensiones y asignaciones. El haber mínimo pasa a $453.796,70 y la AUH por hijo, en el valor general, a $163.075."
+  credito: "Elaboración Calculalo, con datos de ANSES."
+  epigrafe: "Movilidad de diciembre, haber mínimo y AUH. Fuente: ANSES, resoluciones 327/2026 y 328/2026."
+  og: /noticias/imagenes/anses-aumento-diciembre-2026-v2-og.webp
 calculadoraRelacionada:
   categoria: laboral
   slug: asignaciones-familiares

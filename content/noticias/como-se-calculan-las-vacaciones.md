@@ -9,11 +9,11 @@ fechaActualizacion: "2026-11-30"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
-  src: /noticias/imagenes/como-se-calculan-las-vacaciones-16x9.webp
-  alt: "Valija abierta sobre una cama, con ropa de verano, sandalias y un sombrero, junto a una ventana. Imagen ilustrativa."
-  credito: "Imagen ilustrativa"
-  epigrafe: "Una valija preparada para un viaje."
-  og: /noticias/imagenes/como-se-calculan-las-vacaciones-og.webp
+  src: /noticias/imagenes/como-se-calculan-las-vacaciones-v2-16x9.webp
+  alt: "Placa de la guía de vacaciones: corresponden de 14 a 35 días corridos según la antigüedad al 31 de diciembre. El sueldo de las vacaciones se calcula dividiendo el sueldo mensual por 25 y el aviso escrito es de 30 días."
+  credito: "Elaboración Calculalo, con base en la Ley de Contrato de Trabajo y la Ley 27.802."
+  epigrafe: "La escala legal y las reglas básicas. Fuente: Ley de Contrato de Trabajo, artículos 150, 154 y 155."
+  og: /noticias/imagenes/como-se-calculan-las-vacaciones-v2-og.webp
 calculadoraRelacionada:
   categoria: laboral
   slug: vacaciones
