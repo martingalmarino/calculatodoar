@@ -34,6 +34,7 @@ export default function CasasParticulares() {
   const [modalidad, setModalidad] = useState<ModalidadRetiro>("con-retiro");
   const [forma, setForma] = useState<"hora" | "mensual">("mensual");
   const [horas, setHoras] = useState("48");
+  const [horasMensuales, setHorasMensuales] = useState("");
   const [anios, setAnios] = useState("0");
   const [fechaIngreso, setFechaIngreso] = useState("");
   const [zona, setZona] = useState(false);
@@ -51,6 +52,7 @@ export default function CasasParticulares() {
       modalidad: modalidadEfectiva,
       formaPago: forma,
       horasSemanales: Number(horas) || 0,
+      horasMensuales: horasMensuales.trim() === "" ? null : Number(horasMensuales) || 0,
       aniosAntiguedad: fechaIngreso ? undefined : Number(anios) || 0,
       fechaIngreso: fechaIngreso || undefined,
       zonaDesfavorable: zona,
@@ -114,6 +116,11 @@ export default function CasasParticulares() {
         <Campo id="horas" label="Horas semanales" ayuda="Define el mínimo (regla de 24/48 h) y el tramo de aportes ARCA.">
           <input id="horas" inputMode="decimal" value={horas} onChange={(e) => setHoras(e.target.value.replace(/[^\d.,]/g, ""))} />
         </Campo>
+        {Number(horas) > 0 && Number(horas) < 24 && (
+          <Campo id="horasMensuales" label="Horas trabajadas en el mes" ayuda="Con menos de 24 horas semanales, el mínimo se calcula con el valor hora por las horas trabajadas en el mes.">
+            <input id="horasMensuales" inputMode="decimal" value={horasMensuales} onChange={(e) => setHorasMensuales(e.target.value.replace(/[^\d.,]/g, ""))} />
+          </Campo>
+        )}
         <Campo id="anios" label="Antigüedad (años desde el 1/9/2020)" ayuda="1 % por año sobre el salario mensual ya con zona, si aplica. Si cargás fecha de ingreso, se usa esa.">
           <input
             id="anios"
