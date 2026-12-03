@@ -57,6 +57,7 @@ export interface CasasParticularesInput {
   modalidad: ModalidadRetiro;
   formaPago: FormaPago;
   horasSemanales: number;
+  horasMensuales?: number | null;
   aniosAntiguedad?: number;
   fechaIngreso?: string;
   zonaDesfavorable: boolean;
@@ -77,8 +78,13 @@ export function tramoHoras(horas: number): TramoHoras {
   return "de16mas";
 }
 
-export function minimoPorHoras(hora: number, mes: number, horasSemanales: number): number {
-  if (horasSemanales < 24) return round2(hora * horasSemanales);
+export function minimoPorHoras(hora: number, mes: number, horasSemanales: number, horasMensuales?: number | null): number {
+  if (horasSemanales < 24) {
+    if (horasMensuales == null || horasMensuales <= 0) {
+      return 0;
+    }
+    return round2(hora * horasMensuales);
+  }
   if (horasSemanales < 48) return round2(mes * (horasSemanales / 48));
   return round2(mes);
 }
@@ -174,7 +180,11 @@ export function calcularCasasParticulares(
   const horas = Math.max(0, i.horasSemanales);
   if (!(horas > 0)) return { ok: false, error: "Indicá las horas semanales." };
 
-  const minimoEscala = minimoPorHoras(celda.hora, celda.mes, horas);
+  if (horas < 24 && (i.horasMensuales == null || i.horasMensuales <= 0)) {
+    return { ok: false, error: "Con menos de 24 horas semanales, indicá las horas trabajadas en el mes." };
+  }
+
+  const minimoEscala = minimoPorHoras(celda.hora, celda.mes, horas, i.horasMensuales);
   const zonaAplicada = !!i.zonaDesfavorable;
   const adicionalZona = zonaAplicada ? round2(minimoEscala * p.zonaDesfavorable.porcentaje) : 0;
   const subtotalConZona = round2(minimoEscala + adicionalZona);
@@ -247,6 +257,8 @@ export function calcularCasasParticulares(
     diasVacaciones: diasVacacionesArt29(anios, p.vacaciones.tramos),
     escalaVigencia: escala.vigencia,
     notaConversion:
-      "Los mensuales de la escala corresponden a 48 h semanales. Menos de 24 h: valor hora × horas. Entre 24 y menos de 48: mensual × horas/48 (criterio publicado para CABA; fuera de CABA, la autoridad provincial).",
+      horas < 24
+        ? "Los mensuales de la escala corresponden a 48 h semanales. Menos de 24 h semanales: valor hora × horas trabajadas en el mes. Entre 24 y menos de 48: mensual × horas/48 (criterio publicado para CABA; fuera de CABA, la autoridad provincial)."
+        : "Los mensuales de la escala corresponden a 48 h semanales. Entre 24 y menos de 48: mensual × horas/48 (criterio publicado para CABA; fuera de CABA, la autoridad provincial).",
   };
 }

@@ -208,6 +208,34 @@ test("casas particulares: escalas, aportes, zona, antigüedad y SAC", async () =
   assert.equal(diasVacacionesArt29(6, pCasas.vacaciones.tramos), 21);
   assert.equal(diasVacacionesArt29(12, pCasas.vacaciones.tramos), 28);
   assert.equal(diasVacacionesArt29(21, pCasas.vacaciones.tramos), 35);
+
+  const dic12hCon52 = calcularCasasParticulares(
+    { ...base, periodo: "2026-12", horasSemanales: 12, horasMensuales: 52 },
+    pCasas,
+  );
+  assert.equal(dic12hCon52.ok, true);
+  if (dic12hCon52.ok) {
+    cerca(dic12hCon52.remuneracion, 220_337);
+    cerca(dic12hCon52.medioSac, 110_168.5);
+  }
+
+  const dic12hSinMensual = calcularCasasParticulares(
+    { ...base, periodo: "2026-12", horasSemanales: 12 },
+    pCasas,
+  );
+  assert.equal(dic12hSinMensual.ok, false);
+  if (!dic12hSinMensual.ok) {
+    assert.ok(dic12hSinMensual.error.toLowerCase().includes("horas trabajadas en el mes"));
+  }
+
+  const dic24h = calcularCasasParticulares({ ...base, periodo: "2026-12", horasSemanales: 24 }, pCasas);
+  if (dic24h.ok) cerca(dic24h.remuneracion, 259_912.8);
+
+  const dic30h = calcularCasasParticulares({ ...base, periodo: "2026-12", horasSemanales: 30 }, pCasas);
+  if (dic30h.ok) cerca(dic30h.remuneracion, 324_891);
+
+  const dic48h = calcularCasasParticulares({ ...base, periodo: "2026-12", horasSemanales: 48 }, pCasas);
+  if (dic48h.ok) cerca(dic48h.remuneracion, 519_825.6);
 });
 
 test("asignaciones familiares: AAFF, AUH y monotributo (Res. 328/2026)", async () => {
