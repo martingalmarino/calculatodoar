@@ -32,12 +32,13 @@ export default function Ganancias() {
           { label: "Ganancia bruta anual", valor: pesos(r.brutoAnual) },
           { label: "Aportes (17%)", valor: `− ${pesos(r.aportes)}` },
           { label: "Deducciones personales y generales", valor: `− ${pesos(r.deducciones)}` },
+          { label: "Doceava parte adicional (art. 30)", valor: `− ${pesos(r.doceavaAdicional)}` },
           { label: "Ganancia neta imponible", valor: pesos(r.gni) },
           { label: "Promedio por mes", valor: pesos(r.promedioMensual) },
           { label: "Alícuota efectiva sobre el bruto", valor: pct(r.alicuotaEfectiva) },
           { label: "Impuesto anual", valor: pesos(r.impuesto), total: true },
         ]}
-        nota="Con la escala y deducciones de la liquidación anual 2026. La retención de cada mes sigue la tabla acumulada del mes de pago y puede variar." />
+        nota="Con la escala y deducciones de la liquidación anual 2026. La retención de cada mes sigue la tabla acumulada del mes de pago y puede variar. Incluye la doceava parte adicional de las deducciones personales del art. 30 (Ley 27.743)." />
     </div>
   );
 }

@@ -51,11 +51,11 @@ const casos = [
   { url: "/laboral/sueldo-neto/", fills: [["#bruto", "2000000"]], espera: (t) => cerca(num(t), 1_660_000) },
   { url: "/laboral/aguinaldo/", fills: [["#rem", "2000000"]], espera: (t) => cerca(num(t), 830_000) },
   { url: "/laboral/indemnizacion/", fills: [["#rem", "2000000"]], espera: (t) => num(t) > 10_000_000 },
-  { url: "/impuestos/ganancias/", fills: [["#bruto", "4000000"]], espera: (t) => cerca(num(t), 792_864.71, 0.02) },
+  { url: "/impuestos/ganancias/", fills: [["#bruto", "4000000"]], espera: (t) => cerca(num(t), 406_672.43, 0.02) },
   {
     url: "/impuestos/retencion-ganancias/",
     fills: [["#bruto", "4000000"]],
-    espera: (t) => cerca(num(t), 471_864.07, 0.02),
+    espera: (t) => cerca(num(t), 425_796.86, 0.02),
   },
   { url: "/impuestos/monotributo/", fills: [["#fact", "20000000"]], espera: (t) => cerca(num(t), 66_020.12, 0.02) },
   { url: "/impuestos/iva/", fills: [["#monto", "10000"]], espera: (t) => cerca(num(t), 12_100) },
