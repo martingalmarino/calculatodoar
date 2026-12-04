@@ -108,6 +108,7 @@ export default function RetencionGanancias() {
             { label: "Ganancia bruta acumulada", valor: pesos(r.brutoAcum) },
             { label: "Aportes acumulados", valor: pesos(r.aportesAcum) },
             { label: "Deducciones art. 30 / alquiler / otras", valor: pesos(r.deducciones) },
+            { label: "Doceava parte adicional (art. 30)", valor: pesos(r.doceavaAdicional) },
             { label: "Ganancia neta sujeta a impuesto", valor: pesos(r.gni) },
             { label: "Impuesto acumulado (escala del mes)", valor: pesos(r.impuestoAcum) },
             {
@@ -119,7 +120,7 @@ export default function RetencionGanancias() {
           ]}
           nota={
             <>
-              {r.aviso} {pRetencion.topeAnsesNota} Si no marcás ninguna cuota de SAC, igual se provisiona 1/12 todos los meses.{" "}
+              {r.aviso} {pRetencion.topeAnsesNota} Incluye la doceava parte adicional de las deducciones personales del art. 30 (Ley 27.743). Si no marcás ninguna cuota de SAC, igual se provisiona 1/12 todos los meses.{" "}
               <Link href="/noticias/como-se-calcula-el-aguinaldo/">Cómo se calcula el aguinaldo</Link>.
             </>
           }

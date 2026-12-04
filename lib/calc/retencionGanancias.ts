@@ -54,6 +54,7 @@ export type RetencionGananciasResult =
       brutoAcum: number;
       aportesAcum: number;
       deducciones: number;
+      doceavaAdicional: number;
       gni: number;
       impuestoAcum: number;
       impuestoMesAnterior: number;
@@ -77,20 +78,23 @@ function deduccionesDelMes(
   i: RetencionGananciasInput,
   p: RetencionGananciasParams,
   incluirOtras: boolean,
-): number {
+): { total: number; doceavaAdicional: number } {
   const d = p.deducciones;
+  // Acumulado del mes de los incisos a), b) y c) apartado 2. Alquiler y art. 85 quedan afuera.
   const art30 =
     d.gni[m] +
     d.deduccionEspecialAp2Empleados[m] +
     (i.conyuge ? d.conyuge[m] : 0) +
     Math.max(0, Math.floor(i.hijos)) * d.hijo[m] +
     Math.max(0, Math.floor(i.hijosDiscapacidad)) * d.hijoIncapacitado[m];
+  // RG 4003, Anexo II, apartado E: doceava del total acumulado de esas deducciones.
+  const doceavaAdicional = art30 / 12;
   const alqBase = Math.max(0, i.alquilerMensual) * nMes;
   const alquiler =
     Math.min(alqBase * p.alquilerPorcentaje, d.gni[m]) +
     (i.alquilerReli ? alqBase * p.alquilerReliPorcentaje : 0);
   const otras = incluirOtras ? Math.max(0, i.otrasDeduccionesAcumuladas) : 0;
-  return art30 + alquiler + otras;
+  return { total: art30 + doceavaAdicional + alquiler + otras, doceavaAdicional };
 }
 
 interface MesCalc {
@@ -99,6 +103,7 @@ interface MesCalc {
   brutoAcum: number;
   aportesAcum: number;
   deducciones: number;
+  doceavaAdicional: number;
   gni: number;
   impuestoAcum: number;
   retencion: number;
@@ -155,7 +160,8 @@ function simularHasta(
     brutoAcum += brutoLiq;
     aportesAcum += aportesLiq;
 
-    const deducciones = deduccionesDelMes(mes, n, i, p, n === mesIndex(i.mesPago));
+    const det = deduccionesDelMes(mes, n, i, p, n === mesIndex(i.mesPago));
+    const deducciones = det.total;
     const gni = round2(Math.max(0, brutoAcum - aportesAcum - deducciones));
     const impuestoAcum = round2(impuestoEscala(gni, p.escalaPorMes[mes]));
     const prev = cadena[cadena.length - 1]?.impuestoAcum ?? 0;
@@ -167,6 +173,7 @@ function simularHasta(
       brutoAcum: round2(brutoAcum),
       aportesAcum: round2(aportesAcum),
       deducciones: round2(deducciones),
+      doceavaAdicional: round2(det.doceavaAdicional),
       gni,
       impuestoAcum,
       retencion,
@@ -207,7 +214,8 @@ export function calcularRetencionGanancias(
     const aportesEstePago = round2(Math.min(brutoEstePago, p.baseImponibleMaxima) * p.tasaAportes);
     const brutoAcum = round2(i.brutoAcumOverride!);
     const aportesAcum = round2(i.aportesAcumOverride!);
-    const deducciones = deduccionesDelMes(mes, n, i, p, true);
+    const det = deduccionesDelMes(mes, n, i, p, true);
+    const deducciones = det.total;
     const gni = round2(Math.max(0, brutoAcum - aportesAcum - deducciones));
     const impuestoAcum = round2(impuestoEscala(gni, p.escalaPorMes[mes]));
     const retencionesEstimadas = i.retencionesAnteriores == null || i.retencionesAnteriores === undefined;
@@ -221,6 +229,7 @@ export function calcularRetencionGanancias(
       brutoAcum,
       aportesAcum,
       deducciones: round2(deducciones),
+      doceavaAdicional: round2(det.doceavaAdicional),
       gni,
       impuestoAcum,
       impuestoMesAnterior: retencionesAnteriores,
@@ -250,6 +259,7 @@ export function calcularRetencionGanancias(
     brutoAcum: actual.brutoAcum,
     aportesAcum: actual.aportesAcum,
     deducciones: actual.deducciones,
+    doceavaAdicional: actual.doceavaAdicional,
     gni: actual.gni,
     impuestoAcum: actual.impuestoAcum,
     impuestoMesAnterior: anterior?.impuestoAcum ?? 0,

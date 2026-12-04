@@ -34,8 +34,12 @@ export function calcularGanancias(i: GananciasInput, p: GananciasParams) {
   const d = p.deducciones;
   const alqAnual = Math.max(0, i.alquilerMensual) * 12;
   const alquiler = Math.min(alqAnual * p.alquilerPorcentaje, d.gni) + (i.alquilerReli ? alqAnual * p.alquilerReliPorcentaje : 0);
-  const deducciones = d.gni + d.deduccionEspecialAp2Empleados + (i.conyuge ? d.conyuge : 0) + Math.max(0, Math.floor(i.hijos)) * d.hijo + alquiler + Math.max(0, i.otrasDeducciones);
+  // Ley 27.743, art. 71: doceava adicional de las deducciones personales del art. 30 (ap. 2).
+  // No entran el alquiler ni las deducciones generales. Aplica también sin sumar el SAC.
+  const baseArt30 = d.gni + d.deduccionEspecialAp2Empleados + (i.conyuge ? d.conyuge : 0) + Math.max(0, Math.floor(i.hijos)) * d.hijo;
+  const doceavaAdicional = baseArt30 / 12;
+  const deducciones = baseArt30 + doceavaAdicional + alquiler + Math.max(0, i.otrasDeducciones);
   const gni = Math.max(0, neta - deducciones);
   const impuesto = impuestoEscala(gni, p.escala);
-  return { brutoAnual, aportes, neta, alquiler, deducciones, gni, impuesto, promedioMensual: impuesto / meses, alicuotaEfectiva: brutoAnual ? impuesto / brutoAnual : 0 };
+  return { brutoAnual, aportes, neta, alquiler, deducciones, doceavaAdicional, gni, impuesto, promedioMensual: impuesto / meses, alicuotaEfectiva: brutoAnual ? impuesto / brutoAnual : 0 };
 }

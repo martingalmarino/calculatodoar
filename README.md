@@ -60,7 +60,7 @@ Antigüedad según el art. 245 sustituido por la Ley 27.802: base = máx(mín(me
 ### Ganancias 4ta categoría: `/impuestos/ganancias/`
 Impuesto anual con la **escala art. 94 y las deducciones art. 30 de la liquidación anual 2026** (bloque `anual`), no con la tabla de retención de julio a diciembre.
 Deducciones: GNI, deducción especial para empleados, cónyuge, hijos, alquiler (40% con tope en la GNI, +10% con RELI) y otras.
-Control: bruto 4.000.000 × 13 → $ 792.864,71.
+Control: bruto 4.000.000 × 13 → $ 406.672,43. Incluye la doceava parte adicional de las deducciones personales del art. 30 (Ley 27.743).
 
 ### Monotributo: `/impuestos/monotributo/`
 Toma la menor categoría que cubre facturación, superficie, energía y alquileres (categorías vigentes desde el 1/8/2026). La cuota es impuesto integrado + SIPA + obra social; sin SIPA ni obra social si ya aportás por otro régimen. Avisa si se supera el precio unitario máximo o la categoría K.

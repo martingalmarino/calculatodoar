@@ -47,7 +47,26 @@ test("indemnización: en período de prueba no hay preaviso ni antigüedad", () 
 
 test("ganancias: liquidación anual, bruto 4.000.000 × 13", () => {
   const r = calcularGanancias({ brutoMensual: 4_000_000, incluirSac: true, conyuge: false, hijos: 0, alquilerMensual: 0, alquilerReli: false, otrasDeducciones: 0 }, pGanancias);
-  cerca(r.impuesto, 792_864.71);
+  cerca(r.impuesto, 406_672.43);
+  cerca(r.doceavaAdicional, 2_909_507.83);
+});
+
+test("ganancias: doceava adicional del art. 30, bruto 4.500.000 × 13", () => {
+  const base = { incluirSac: true, conyuge: false, hijos: 0, alquilerMensual: 0, alquilerReli: false, otrasDeducciones: 0 };
+  const r = calcularGanancias({ ...base, brutoMensual: 4_500_000 }, pGanancias);
+  cerca(r.impuesto, 1_174_292.81);
+  cerca(r.doceavaAdicional, 2_909_507.83);
+
+  const sinSac = calcularGanancias({ ...base, brutoMensual: 4_000_000, incluirSac: false }, pGanancias);
+  cerca(sinSac.doceavaAdicional, 2_909_507.83);
+
+  const conGenerales = calcularGanancias({ ...base, brutoMensual: 4_000_000, alquilerMensual: 200_000, otrasDeducciones: 100_000 }, pGanancias);
+  cerca(conGenerales.doceavaAdicional, 2_909_507.83);
+  assert.ok(conGenerales.deducciones > r.deducciones);
+
+  const d = pGanancias.deducciones;
+  const conCargas = calcularGanancias({ ...base, brutoMensual: 4_000_000, conyuge: true, hijos: 2 }, pGanancias);
+  cerca(conCargas.doceavaAdicional, (d.gni + d.deduccionEspecialAp2Empleados + d.conyuge + 2 * d.hijo) / 12);
 });
 
 test("monotributo: servicios por $20M es categoría C", () => {
@@ -425,10 +444,11 @@ test("retención ganancias: opción a SAC (RG 4003) y tope ANSES único", async 
   }, pRetencion);
   assert.equal(A.ok, true);
   if (A.ok) {
-    cerca(A.retencion, 471_864.07);
-    cerca(A.impuestoAcum, 2_069_295.82);
-    cerca(A.impuestoMesAnterior, 1_597_431.75);
-    cerca(A.netoAprox, 6_683_714.66);
+    const d = pRetencion.deducciones;
+    cerca(A.retencion, 425_796.86);
+    cerca(A.impuestoAcum, 1_556_338.98);
+    cerca(A.netoAprox, 6_729_781.87);
+    cerca(A.doceavaAdicional, (d.gni.diciembre + d.deduccionEspecialAp2Empleados.diciembre) / 12);
   }
 
   const B = calcularRetencionGanancias({
@@ -436,18 +456,19 @@ test("retención ganancias: opción a SAC (RG 4003) y tope ANSES único", async 
     sacJunio: false, sacEsteMes: false, importeSac: 4_000_000,
   }, pRetencion);
   if (B.ok) {
-    cerca(B.retencion, 58_504.11);
-    cerca(B.impuestoAcum, 1_242_575.91);
-    cerca(B.netoAprox, 3_261_495.89);
+    cerca(B.retencion, 29_703.21);
+    cerca(B.impuestoAcum, 797_429.48);
+    cerca(B.netoAprox, 3_290_296.79);
   }
 
   const C = calcularRetencionGanancias({
     ...base, mesPago: "noviembre", brutoMensual: 4_000_000,
     sacJunio: true, sacEsteMes: false, importeSac: 4_000_000,
   }, pRetencion);
-  if (C.ok) {
-    cerca(C.retencion, 58_504.11);
-    cerca(C.impuestoAcum, 1_597_431.75);
+  if (C.ok && A.ok) {
+    cerca(C.retencion, 12_436.90);
+    cerca(C.impuestoAcum, 1_130_542.12);
+    cerca(A.impuestoMesAnterior, 1_130_542.12);
   }
 
   const D = calcularRetencionGanancias({
@@ -464,8 +485,31 @@ test("retención ganancias: opción a SAC (RG 4003) y tope ANSES único", async 
     sacJunio: true, sacEsteMes: true, importeSac: 8_000_000, hijos: 1,
   }, pRetencion);
   if (E.ok) {
-    cerca(E.retencion, 2_431_039.41);
-    cerca(E.impuestoAcum, 16_240_667.26);
-    cerca(E.netoAprox, 12_724_539.32);
+    const d = pRetencion.deducciones;
+    cerca(E.retencion, 2_311_771.49);
+    cerca(E.impuestoAcum, 15_297_252.12);
+    cerca(E.netoAprox, 12_843_807.24);
+    cerca(E.doceavaAdicional, (d.gni.diciembre + d.deduccionEspecialAp2Empleados.diciembre + d.hijo.diciembre) / 12);
+  }
+
+  const conGenerales = calcularRetencionGanancias({
+    ...base, mesPago: "diciembre", brutoMensual: 4_000_000,
+    sacJunio: true, sacEsteMes: true, importeSac: 4_000_000,
+    alquilerMensual: 150_000, otrasDeduccionesAcumuladas: 80_000,
+  }, pRetencion);
+  if (conGenerales.ok && A.ok) {
+    cerca(conGenerales.doceavaAdicional, A.doceavaAdicional);
+    assert.ok(conGenerales.deducciones > A.deducciones);
+  }
+
+  const avanzado = calcularRetencionGanancias({
+    ...base, mesPago: "diciembre", brutoMensual: 4_000_000,
+    sacJunio: true, sacEsteMes: true, importeSac: 4_000_000,
+    hijosDiscapacidad: 1,
+    brutoAcumOverride: 52_000_000, aportesAcumOverride: 8_840_000,
+  }, pRetencion);
+  if (avanzado.ok) {
+    const d = pRetencion.deducciones;
+    cerca(avanzado.doceavaAdicional, (d.gni.diciembre + d.deduccionEspecialAp2Empleados.diciembre + d.hijoIncapacitado.diciembre) / 12);
   }
 });
