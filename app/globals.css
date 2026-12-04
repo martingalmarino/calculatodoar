@@ -212,6 +212,10 @@ form.campos{border:1px solid var(--linea)}
 .pie :focus-visible{outline-color:var(--banda-texto)}
 .pie .arriba{display:grid;gap:var(--s5);padding:var(--s7) 0 var(--s6);border-bottom:1px solid var(--banda-regla)}
 @media(min-width:900px){.pie .arriba{grid-template-columns:1fr auto;align-items:end}}
+@media (max-width: 899px) {
+  .pie .arriba { grid-template-columns: minmax(0, 1fr); }
+  .pie .buscar { width: 100%; max-width: 360px; }
+}
 .pie .logo{color:var(--banda-texto);font-size:2.4rem;text-align:left;display:inline-block}
 .pie .logo em{color:var(--banda-texto);border-bottom:3px solid var(--banda-texto-2);padding-bottom:1px}
 .pie .logo:hover,.pie .logo:hover em{color:#fff}
@@ -812,5 +816,10 @@ form.campos{border:1px solid var(--linea)}
   .pagina-nota .nota-cab .meta{order:5}
   .pagina-nota .nota-cab .compartir{order:6}
   .pagina-nota .relac-notas article{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--s3);border-bottom:1px solid var(--regla);padding-bottom:var(--s3)}
+}
+@media (max-width: 999px) {
+  .pagina-nota .nota-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 @media(min-width:1000px){.pagina-nota .nota-layout{grid-template-columns:minmax(0,8fr) minmax(16rem,4fr);gap:var(--s6)}}
