@@ -32,7 +32,7 @@ export default function Ganancias() {
           { label: "Ganancia bruta anual", valor: pesos(r.brutoAnual) },
           { label: "Aportes (17%)", valor: `− ${pesos(r.aportes)}` },
           { label: "Deducciones personales y generales", valor: `− ${pesos(r.deducciones)}` },
-          { label: "Doceava parte adicional (art. 30)", valor: `− ${pesos(r.doceavaAdicional)}` },
+          { label: "Doceava parte adicional (art. 30)", valor: pesos(r.doceavaAdicional) },
           { label: "Ganancia neta imponible", valor: pesos(r.gni) },
           { label: "Promedio por mes", valor: pesos(r.promedioMensual) },
           { label: "Alícuota efectiva sobre el bruto", valor: pct(r.alicuotaEfectiva) },
