@@ -1,6 +1,6 @@
 {
   "id": "tasas-referencia",
-  "fechaConsulta": "2026-11-09",
+  "fechaConsulta": "2026-12-05",
   "aviso": "Valores ORIENTATIVOS para precargar campos editables. No son la tasa que te paga o cobra un banco o billetera puntual. Mostrar siempre la fecha y la fuente al lado del valor.",
   "series": [
     {
@@ -37,10 +37,10 @@
     },
     {
       "clave": "inflacionMensual",
-      "nombre": "Inflación mensual (IPC INDEC)",
+      "nombre": "Inflación de octubre de 2026",
       "unidad": "%",
-      "fecha": "2026-09-30",
-      "valor": 1.9,
+      "fecha": "2026-10-31",
+      "valor": 2.2,
       "fuente": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/27"
     },
     {
@@ -53,11 +53,11 @@
     },
     {
       "clave": "remInflacion12m",
-      "nombre": "REM: mediana de inflación esperada próximos 12 meses",
+      "nombre": "REM de noviembre de 2026: mediana de inflación esperada próximos 12 meses",
       "unidad": "%",
-      "fecha": "2026-10-31",
-      "valor": 21.8,
-      "fuente": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/29"
+      "fecha": "2026-11-30",
+      "valor": 23.5,
+      "fuente": "https://www.bcra.gob.ar/publicaciones/relevamiento-de-expectativas-de-mercado-rem-noviembre/"
     }
   ],
   "noDisponibleOficial": [
