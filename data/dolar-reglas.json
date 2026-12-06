@@ -1,6 +1,6 @@
 {
   "id": "dolar-reglas",
-  "fechaConsulta": "2026-11-09",
+  "fechaConsulta": "2026-12-06",
   "impuestoPais": {
     "vigente": false,
     "finVigencia": "2024-12-22",
@@ -9,7 +9,7 @@
   },
   "percepcionGananciasBienesPersonales": {
     "norma": "RG ARCA 5617/2024 (BO 19/12/2024), mod. RG 5672/2025 y 5677/2025",
-    "estado": "Vigente al 2026-11-09",
+    "estado": "Vigente al 2026-12-06",
     "alicuota": 0.3,
     "alcanza": [
       "Consumos y extracciones en el exterior o en moneda extranjera con tarjeta de crédito, débito o prepaga cuando se pagan en pesos (art. 1 inc. b)",
@@ -46,16 +46,16 @@
     {
       "clave": "oficialMinorista",
       "nombre": "Tipo de cambio minorista, promedio vendedor (BCRA)",
-      "fecha": "2026-11-05",
-      "valor": 1571.84,
+      "fecha": "2026-12-04",
+      "valor": 1643.94,
       "fuente": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/4",
       "nota": "Orientativo. Tu banco usa su propio vendedor (la percepción usa el vendedor BNA)."
     },
     {
       "clave": "mayoristaA3500",
       "nombre": "Tipo de cambio mayorista de referencia Com. A 3500 (BCRA)",
-      "fecha": "2026-11-05",
-      "valor": 1545.3974,
+      "fecha": "2026-12-04",
+      "valor": 1619.0835,
       "fuente": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/5",
       "nota": "Referencia mayorista; no es el precio al público."
     }

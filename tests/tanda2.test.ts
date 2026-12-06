@@ -69,14 +69,14 @@ test("cuotas vs contado: 6 × 200.000 vs 1.080.000 a 1,9%", () => {
 });
 
 test("dólar tarjeta / digital / oficial / MEP", () => {
-  const cot = 1_571.84;
+  const cot = 1_643.94;
   const p = { percepcionAlicuota: pDolar.percepcion.alicuota, ivaAlicuota: pDolar.ivaServiciosDigitales.alicuota };
   const t = calcularDolar({ montoUSD: 100, modo: "tarjeta", cotizacion: cot }, p);
   assert.equal(t.ok, true);
-  if (t.ok) { cerca(t.pesos, 157_184); cerca(t.percepcion, 47_155.20); cerca(t.total, 204_339.20); }
+  if (t.ok) { cerca(t.pesos, 164_394); cerca(t.percepcion, 49_318.20); cerca(t.total, 213_712.20); }
   const d = calcularDolar({ montoUSD: 10, modo: "digital", cotizacion: cot }, p);
   assert.equal(d.ok, true);
-  if (d.ok) { cerca(d.pesos, 15_718.40); cerca(d.iva, 3_300.86); cerca(d.percepcion, 4_715.52); cerca(d.total, 23_734.78); }
+  if (d.ok) { cerca(d.pesos, 16_439.40); cerca(d.iva, 3_452.27); cerca(d.percepcion, 4_931.82); cerca(d.total, 24_823.49); }
   const propios = calcularDolar({ montoUSD: 100, modo: "dolaresPropios", cotizacion: cot }, p);
   assert.equal(propios.ok, true);
   if (propios.ok) assert.equal(propios.percepcion, 0);

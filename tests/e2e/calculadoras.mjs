@@ -63,7 +63,7 @@ const casos = [
   // Tanda 2
   { url: "/finanzas/actualizacion-alquiler/", fills: [["#alq", "200000"], ["#fi", "2023-12-01"], ["#fa", "2024-12-01"]], espera: (t) => cerca(num(t), 617_339) },
   { url: "/finanzas/cuotas-o-contado/", fills: [["#contado", "1080000"], ["#n", "6"], ["#cuota", "200000"], ["#tasa", "1,9"]], espera: (t) => cerca(num(t), 1_080_000) },
-  { url: "/finanzas/dolar-tarjeta/", fills: [["#usd", "100"], ["#cot", "1571,84"]], espera: (t) => cerca(num(t), 204_339) },
+  { url: "/finanzas/dolar-tarjeta/", fills: [["#usd", "100"], ["#cot", "1643,94"]], espera: (t) => cerca(num(t), 213_712) },
   { url: "/finanzas/plazo-fijo/", fills: [["#cap", "1000000"], ["#tna", "21,18"], ["#dias", "30"]], espera: (t) => cerca(num(t), 1_017_408) },
   { url: "/finanzas/inflacion/", fills: [["#monto", "100000"], ["#origen", "2020-01"], ["#destino", "2026-09"]], espera: (t) => cerca(num(t), 4_317_757) },
   { url: "/finanzas/rendimiento-billeteras/", fills: [["#saldo", "1000000"], ["#tna", "20"]], espera: (t) => cerca(num(t), 1_016_570) },
