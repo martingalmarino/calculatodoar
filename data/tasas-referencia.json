@@ -1,38 +1,38 @@
 {
   "id": "tasas-referencia",
-  "fechaConsulta": "2026-12-05",
+  "fechaConsulta": "2026-12-06",
   "aviso": "Valores ORIENTATIVOS para precargar campos editables. No son la tasa que te paga o cobra un banco o billetera puntual. Mostrar siempre la fecha y la fuente al lado del valor.",
   "series": [
     {
       "clave": "depositos30d",
       "nombre": "Tasa de interés de depósitos a 30 días (promedio del sistema)",
       "unidad": "% TNA",
-      "fecha": "2026-11-04",
-      "valor": 21.18,
+      "fecha": "2026-12-03",
+      "valor": 21.67,
       "fuente": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/12"
     },
     {
       "clave": "badlarPrivados",
       "nombre": "BADLAR bancos privados (depósitos de más de $1 millón, 30-35 días)",
       "unidad": "% TNA",
-      "fecha": "2026-11-04",
-      "valor": 21.5,
+      "fecha": "2026-12-03",
+      "valor": 23.5625,
       "fuente": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/7"
     },
     {
       "clave": "tamarPrivados",
       "nombre": "TAMAR bancos privados",
       "unidad": "% TNA",
-      "fecha": "2026-11-04",
-      "valor": 23.5625,
+      "fecha": "2026-12-03",
+      "valor": 24.75,
       "fuente": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/44"
     },
     {
       "clave": "prestamosPersonales",
       "nombre": "Tasa de préstamos personales (promedio del sistema)",
       "unidad": "% TNA",
-      "fecha": "2026-11-04",
-      "valor": 62.11,
+      "fecha": "2026-12-03",
+      "valor": 61.95,
       "fuente": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/14"
     },
     {
