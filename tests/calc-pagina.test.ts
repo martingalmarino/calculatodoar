@@ -29,11 +29,11 @@ describe("ficha de calculadora", () => {
     assert.equal(vencimientoDe("sueldo-neto", "2026-11-30"), null);
   });
 
-  it("no inventa precios de combustible ni una guía que no existe", () => {
+  it("no inventa precios de combustible y usa la guía de nafta para un viaje en auto", () => {
     assert.equal(cifrasDeCuenta("combustible").length, 0);
     assert.equal(guiaDe("aguinaldo")?.slug, "como-se-calcula-el-aguinaldo");
     assert.equal(guiaDe("sueldo-neto"), null);
-    assert.equal(guiaDe("combustible"), null);
+    assert.equal(guiaDe("combustible")?.slug, "cuanto-cuesta-la-nafta-de-un-viaje-en-auto");
   });
 
   it("arma las notas con la calculadora relacionada y, si faltan, con la categoría", () => {
