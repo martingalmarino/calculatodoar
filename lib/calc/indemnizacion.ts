@@ -1,4 +1,4 @@
-import { antiguedad, diasDelMes, diasInclusive, parseISO } from "./fechas";
+import { antiguedad, diasDelMes, diasHabilesInclusive, diasInclusive, parseISO } from "./fechas";
 
 export interface IndemnizacionInput {
   ingreso: string;
@@ -32,18 +32,33 @@ export function calcularIndemnizacion(i: IndemnizacionInput, p: IndemnizacionPar
   const anios = Math.max(1, ant.anios + (ant.mesesRestantes > 3 ? 1 : 0));
   const antiguedadMonto = i.superoPrueba ? anios * base : 0;
 
-  // Preaviso (art. 231): no corresponde en período de prueba
-  const preaviso = !i.huboPreaviso && i.superoPrueba ? rem * (ant.anios >= 5 ? p.preaviso.masDe5Anios : p.preaviso.hasta5Anios) : 0;
+  // Art. 231 inc. b: 1 mes si la antigüedad no excede de 5 años; 2 meses si es superior.
+  // 5 años, 0 meses y 0 días no excede. Un día (o un mes) de más ya es superior.
+  const excedeCincoAnios = ant.anios > 5 || (ant.anios === 5 && (ant.mesesRestantes > 0 || ant.diasRestantes > 0));
+  const preaviso = !i.huboPreaviso && i.superoPrueba ? rem * (excedeCincoAnios ? p.preaviso.masDe5Anios : p.preaviso.hasta5Anios) : 0;
   const y = egr.getUTCFullYear(), m = egr.getUTCMonth();
   const dm = diasDelMes(y, m);
   const integracion = p.integracion && !i.huboPreaviso && i.superoPrueba ? (rem / dm) * (dm - egr.getUTCDate()) : 0;
   const diasMes = (rem / dm) * egr.getUTCDate();
 
-  // Vacaciones no gozadas proporcionales (arts. 150, 155, 156)
+  // Vacaciones no gozadas (arts. 150, 151, 153, 155 y 156).
+  // Art. 151: hace falta la mitad, como mínimo, de los días hábiles del año calendario.
+  // Si el ingreso fue en ese mismo año, el tramo empieza ese día: trabajar menos de
+  // esa mitad (un ingreso reciente, de menos de medio año) tampoco cumple el mínimo.
+  // Art. 153: 1 día cada 20 de trabajo efectivo, en parte entera. Sin parte de
+  // asistencia, el trabajo efectivo se aproxima con los lunes a viernes (el art. 151
+  // cuenta como hábiles los feriados en los que normalmente se trabajaría).
+  // Si se llegó a la mitad, sigue el proporcional del art. 156: escala × días / 365.
   const escala = p.vacaciones.find((v) => v.hasta === null || ant.anios < v.hasta) ?? p.vacaciones[p.vacaciones.length - 1];
   const inicioAnio = new Date(Date.UTC(y, 0, 1));
-  const diasAnio = diasInclusive(ing > inicioAnio ? ing : inicioAnio, egr);
-  const diasVac = Math.max(0, (escala.dias * diasAnio) / 365 - Math.max(0, i.vacacionesGozadas));
+  const finAnio = new Date(Date.UTC(y, 11, 31));
+  const desdeAnio = ing > inicioAnio ? ing : inicioAnio;
+  const diasAnio = diasInclusive(desdeAnio, egr);
+  const diasHabilesAnio = diasHabilesInclusive(inicioAnio, finAnio);
+  const diasHabilesTrabajados = diasHabilesInclusive(desdeAnio, egr);
+  const vacacionesArt153 = diasHabilesTrabajados < diasHabilesAnio / 2;
+  const diasDevengados = vacacionesArt153 ? Math.floor(diasHabilesTrabajados / 20) : (escala.dias * diasAnio) / 365;
+  const diasVac = Math.max(0, diasDevengados - Math.max(0, i.vacacionesGozadas));
   const vacaciones = (rem / 25) * diasVac;
 
   // SAC proporcional con los días reales del semestre, y SAC sobre preaviso e integración (1/12)
@@ -54,5 +69,9 @@ export function calcularIndemnizacion(i: IndemnizacionInput, p: IndemnizacionPar
   const sacPreaviso = (preaviso + integracion) / 12;
 
   const total = antiguedadMonto + preaviso + integracion + diasMes + vacaciones + sacProporcional + sacPreaviso;
-  return { anios: ant.anios, meses: ant.mesesRestantes, aniosComputados: i.superoPrueba ? anios : 0, base, antiguedad: antiguedadMonto, preaviso, integracion, diasMes, diasVacaciones: diasVac, vacaciones, sacProporcional, sacPreaviso, total };
+  return {
+    anios: ant.anios, meses: ant.mesesRestantes, aniosComputados: i.superoPrueba ? anios : 0, base,
+    antiguedad: antiguedadMonto, preaviso, integracion, diasMes, diasVacaciones: diasVac,
+    vacacionesArt153, diasHabilesTrabajados, vacaciones, sacProporcional, sacPreaviso, total,
+  };
 }

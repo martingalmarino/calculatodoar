@@ -35,12 +35,12 @@ export default function Indemnizacion() {
             { label: "Preaviso, art. 231", valor: pesos(r.preaviso) },
             { label: "Integración del mes, art. 233", valor: pesos(r.integracion) },
             { label: "Días trabajados del mes", valor: pesos(r.diasMes) },
-            { label: `Vacaciones no gozadas (${r.diasVacaciones.toFixed(1).replace(".", ",")} días)`, valor: pesos(r.vacaciones) },
+            { label: `Vacaciones no gozadas${r.vacacionesArt153 ? " (art. 153)" : ""} (${r.diasVacaciones.toFixed(1).replace(".", ",")} días)`, valor: pesos(r.vacaciones) },
             { label: "SAC proporcional", valor: pesos(r.sacProporcional) },
             { label: "SAC sobre preaviso e integración", valor: pesos(r.sacPreaviso) },
             { label: "Total", valor: pesos(r.total), total: true },
           ]}
-          nota={`Antigüedad: ${r.anios} años y ${r.meses} meses.${prom > 0 && r.base < parsePesos(rem) ? " Se aplicó el tope de convenio con el piso del 67%." : ""} Montos brutos; la indemnización por antigüedad está exenta de Ganancias.`} />
+          nota={`Antigüedad: ${r.anios} años y ${r.meses} meses.${prom > 0 && r.base < parsePesos(rem) ? " Se aplicó el tope de convenio con el piso del 67%." : ""}${r.vacacionesArt153 ? ` Vacaciones: ${r.diasHabilesTrabajados} días hábiles, menos de la mitad del año; el art. 153 reconoce 1 día cada 20 de trabajo efectivo.` : ""} Montos brutos; la indemnización por antigüedad está exenta de Ganancias.`} />
       ) : (
         <section className="resultado"><output data-testid="resultado" className="grande">Revisá las fechas</output></section>
       )}
