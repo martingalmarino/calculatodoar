@@ -64,7 +64,7 @@ export function proximoDatoOficial(hoy: string): ProximoDato | null {
     hora: p.hora,
     cuando: `${dia} de ${MESES[mes - 1]} de ${anio}${hora ? `, ${hora}` : ""}`,
     texto: `El INDEC publica el IPC de ${mesDe(p.periodo)}${hora ? `, a las ${hora}` : ""}.`,
-    fuente: "Calendario INDEC del segundo semestre de 2026.",
+    fuente: "Calendario INDEC del primer semestre de 2027.",
     fuenteUrl: p.fuente,
   };
 }

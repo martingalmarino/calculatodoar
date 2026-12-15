@@ -15,11 +15,12 @@ test("destacadas siguen el orden del repo y no arman un ranking de lecturas", ()
 });
 
 test("las cifras de la nota de inflación salen de la serie y el resto no las muestra", () => {
-  const inf = getNotaPorSlug("inflacion-octubre-2026-indec");
+  const inf = getNotaPorSlug("inflacion-noviembre-2026-indec");
   assert.ok(inf);
   const cifras = cifrasDeNota(inf);
   assert.ok(cifras);
-  assert.match(cifras.cifras.map((c) => c.valor).join(" "), /2,2/);
+  assert.match(cifras.cifras.map((c) => c.valor).join(" "), /1,5/);
+  assert.match(cifras.cifras.map((c) => c.valor).join(" "), /31,9/);
   assert.match(cifras.fuente, /INDEC/);
   const dni = getNotaPorSlug("dni-nuevas-tarifas-renaper");
   assert.ok(dni);
@@ -30,12 +31,12 @@ test("las cifras de la nota de inflación salen de la serie y el resto no las mu
 });
 
 test("el próximo dato oficial es la publicación del IPC que todavía no pasó", () => {
-  const hoy = proximoDatoOficial("2026-11-30");
+  const hoy = proximoDatoOficial("2026-12-15");
   assert.ok(hoy);
-  assert.equal(hoy.fecha, "2026-12-15");
-  assert.match(hoy.texto, /noviembre/);
+  assert.equal(hoy.fecha, "2027-01-14");
+  assert.match(hoy.texto, /diciembre/);
   assert.match(hoy.texto, /16 h/);
-  assert.equal(proximoDatoOficial("2026-12-16"), null);
+  assert.equal(proximoDatoOficial("2027-01-15"), null);
 });
 
 test("el archivo agrupa las notas por la fecha visible, en el orden recibido", () => {
