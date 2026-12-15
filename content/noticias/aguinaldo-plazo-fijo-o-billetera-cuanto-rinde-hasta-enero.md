@@ -6,7 +6,7 @@ slug: aguinaldo-plazo-fijo-o-billetera-cuanto-rinde-hasta-enero
 tipo: actualidad
 categoria: finanzas
 fechaPublicacion: "2026-12-13"
-fechaActualizacion: "2026-12-13"
+fechaActualizacion: "2026-12-15"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
@@ -43,6 +43,8 @@ fuentes:
     url: "https://www.uala.com.ar/inversiones/cuenta-remunerada"
   - titulo: "Mercado Pago, cuenta digital: rendimientos en pesos de 19,7% anual y aviso legal del fondo común de inversión, consultada el 13/12/2026."
     url: "https://www.mercadopago.com.ar/cuenta"
+  - titulo: "INDEC, informe técnico del IPC de noviembre de 2026 (15/12/2026): 1,5% mensual, 28,3% acumulado, 31,9% interanual."
+    url: "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_12_26B18011914A.pdf"
   - titulo: "INDEC, calendario de difusión del segundo semestre de 2026: IPC de noviembre el martes 15 de diciembre."
     url: "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_2sem2026.pdf"
 faq:
@@ -86,7 +88,7 @@ Las tasas son las que los bancos informan al comparador del BCRA para un plazo f
 
 Entre los diez bancos con más depósitos, las tasas para clientes van de 16% (Patagonia) a 21% (Provincia, que paga 22% a quienes no son clientes). Varias entidades más chicas, como BICA, CMF, Mariva y Meridian, informan 24%.
 
-Con el promedio de 22,46%, el millón rinde 1,91% en el período. La mediana del Relevamiento de Expectativas de Mercado (REM) del BCRA de noviembre espera una inflación de 1,94% en diciembre y de 1,8% en enero. Dicho de otro modo: con la tasa promedio, el plazo fijo queda apenas por debajo de esa inflación esperada; con las tasas de los bancos grandes, la diferencia es mayor. El dato oficial de noviembre lo publica el INDEC el martes 15.
+Con el promedio de 22,46%, el millón rinde 1,91% en el período. La mediana del Relevamiento de Expectativas de Mercado (REM) del BCRA de noviembre espera una inflación de 1,94% en diciembre y de 1,8% en enero. Dicho de otro modo: con la tasa promedio, el plazo fijo queda apenas por debajo de esa inflación esperada; con las tasas de los bancos grandes, la diferencia es mayor. El INDEC publicó el martes 15 el dato oficial de noviembre: 1,5% mensual, según la [nota sobre la inflación de noviembre](/noticias/inflacion-noviembre-2026-indec/). Para un plazo fijo armado el 18, la comparación que cuenta es con la inflación de diciembre, que el INDEC publica el 14 de enero de 2027, y esa sigue siendo la que estima el REM: 1,94%.
 
 ## ¿Y si lo dejo en la billetera?
 

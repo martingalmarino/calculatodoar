@@ -1,19 +1,19 @@
 ---
 titulo: "Garrafa: YPF amortigua el precio y suma 10% de descuento, mientras el reintegro oficial sigue en $9.593 desde abril"
 volanta: "Actualidad · Hogar y auto"
-bajada: "Según un posteo de su CEO, Horacio Marín, desde el sábado 5 de diciembre YPF aplica a las garrafas su sistema de «buffer de precios» y descuenta 10% a quien compra por su aplicación. El reintegro del Estado para los hogares del régimen de subsidios focalizados cubre una garrafa de 10 kilos por mes hasta marzo y no cambió desde que se fijó en abril: con la inflación del INDEC, perdió 11,1% de poder de compra."
+bajada: "Según un posteo de su CEO, Horacio Marín, desde el sábado 5 de diciembre YPF aplica a las garrafas su sistema de «buffer de precios» y descuenta 10% a quien compra por su aplicación. El reintegro del Estado para los hogares del régimen de subsidios focalizados cubre una garrafa de 10 kilos por mes hasta marzo y no cambió desde que se fijó en abril: con la inflación del INDEC, perdió 12,5% de poder de compra."
 slug: garrafa-reintegro-y-descuento-ypf-diciembre-2026
 tipo: actualidad
 categoria: hogar
 fechaPublicacion: "2026-12-08"
-fechaActualizacion: "2026-12-08"
+fechaActualizacion: "2026-12-15"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
   src: /noticias/imagenes/garrafa-reintegro-y-descuento-ypf-diciembre-2026-16x9.webp
-  alt: "Placa con la cifra $9.593: el reintegro oficial por garrafa de 10 kilos, sin cambios desde abril. Recuadros: inflación abril-octubre (INDEC), 12,52%; equivalente en pesos de octubre, $10.794; pérdida de poder de compra, 11,1%."
+  alt: "Placa con la cifra $9.593: el reintegro oficial por garrafa de 10 kilos, sin cambios desde abril. Recuadros: inflación abril-noviembre (INDEC), 14,24%; equivalente en pesos de noviembre, $10.959; pérdida de poder de compra, 12,5%."
   credito: "Elaboración Calculalo"
-  epigrafe: "Reintegro oficial por garrafa de 10 kilos para los hogares inscriptos en el ReSEF y su pérdida de poder de compra entre abril y octubre de 2026. Fuentes: Disposición 1/2026 de la Subsecretaría de Eficiencia e Información Energética e INDEC (IPC nacional). Elaboración Calculalo."
+  epigrafe: "Reintegro oficial por garrafa de 10 kilos para los hogares inscriptos en el ReSEF y su pérdida de poder de compra entre abril y noviembre de 2026. Fuentes: Disposición 1/2026 de la Subsecretaría de Eficiencia e Información Energética e INDEC (IPC nacional). Elaboración Calculalo."
   og: /noticias/imagenes/garrafa-reintegro-y-descuento-ypf-diciembre-2026-og.webp
 calculadoraRelacionada:
   categoria: finanzas
@@ -21,7 +21,7 @@ calculadoraRelacionada:
 enPocasPalabras:
   - "Según un posteo de su CEO en X, YPF aplica desde el 5 de diciembre un «buffer de precios» para que las subas internacionales no lleguen de golpe a la garrafa, y da 10% de descuento adicional a quien la compra por la app de YPF. La empresa no publicó un precio ni un plazo."
   - "Los hogares admitidos en el Registro de Subsidios Energéticos Focalizados (ReSEF) reciben un reintegro de $9.593 por garrafa de 10 kilos al pagar con los medios habilitados: en diciembre corresponde una garrafa por mes (dos entre abril y septiembre)."
-  - "El monto lo fijó la Disposición 1/2026 en abril y sigue igual. Con la inflación de abril a octubre (12,5%, INDEC), haría falta $10.794 para comprar lo mismo: el reintegro perdió 11,1% de poder de compra."
+  - "El monto lo fijó la Disposición 1/2026 en abril y sigue igual. Con la inflación de abril a noviembre (14,2%, INDEC), haría falta $10.959 para comprar lo mismo: el reintegro perdió 12,5% de poder de compra."
 fuentes:
   - titulo: "Subsecretaría de Eficiencia e Información Energética, Disposición 1/2026 (Boletín Oficial del 20 de abril de 2026): reintegro de $9.593 por garrafa de 10 kilos para usuarios del ReSEF, dos garrafas por mes del 1 de abril al 30 de septiembre y una el resto del año."
     url: "https://www.boletinoficial.gob.ar/detalleAviso/primera/340967/20260420"
@@ -33,15 +33,17 @@ fuentes:
     url: "https://www.argentina.gob.ar/subsidios/garrafas"
   - titulo: "Horacio Marín, presidente y CEO de YPF, posteo del 4 de diciembre de 2026 en X: «buffer de precios» para las garrafas desde el día siguiente y 10% de descuento adicional por la APP YPF."
     url: "https://x.com/HoracioMarin_ok/status/2128906152193020396"
-  - titulo: "INDEC, índice de precios al consumidor, serie nacional por divisiones (nivel general, abril y octubre de 2026)."
+  - titulo: "INDEC, índice de precios al consumidor, serie nacional por divisiones (nivel general, abril y noviembre de 2026)."
     url: "https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_divisiones.csv"
-  - titulo: "INDEC, «Valorización mensual de la canasta básica alimentaria y de la canasta básica total. Gran Buenos Aires», octubre de 2026 (hogar 2: $1.690.000,41)."
-    url: "https://www.indec.gob.ar/uploads/informesdeprensa/canasta_11_26E40C7C2106.pdf"
+  - titulo: "INDEC, «Valorización mensual de la canasta básica alimentaria y de la canasta básica total. Gran Buenos Aires», noviembre de 2026, publicado el 15 de diciembre (hogar 2: $1.697.128,49)."
+    url: "https://www.indec.gob.ar/uploads/informesdeprensa/canasta_12_26222F03B4C5.pdf"
+  - titulo: "Decreto 943/2025 (Boletín Oficial del 2 de enero de 2026), anexo I: criterios de inclusión del régimen de Subsidios Energéticos Focalizados, con ingresos netos iguales o inferiores a 3 canastas básicas totales del hogar 2 del INDEC."
+    url: "https://www.argentina.gob.ar/normativa/nacional/norma-422016/texto"
 faq:
   - q: "¿Cuánto es el reintegro por garrafa en diciembre de 2026?"
     a: "$9.593 por garrafa de 10 kilos, para una garrafa por mes. Lo fija la Disposición 1/2026 de la Subsecretaría de Eficiencia e Información Energética, que prevé dos garrafas por mes entre el 1 de abril y el 30 de septiembre y una el resto del año. La misma norma permite actualizar el monto con el precio del butano, pero las páginas oficiales consultadas el 8 de diciembre siguen informando $9.593."
   - q: "¿Quiénes pueden cobrar el reintegro de la garrafa?"
-    a: "Los hogares inscriptos y admitidos en el ReSEF que tengan ingresos netos menores a 3 canastas básicas totales del hogar tipo 2 del INDEC, o un integrante con certificado de vivienda del ReNaBaP, con pensión de veterano de Malvinas o con Certificado Único de Discapacidad. No se puede tener a la vez el subsidio del gas por redes."
+    a: "Los hogares inscriptos y admitidos en el ReSEF que tengan ingresos netos iguales o inferiores a 3 canastas básicas totales del hogar tipo 2 del INDEC, o un integrante con certificado de vivienda del ReNaBaP, con pensión de veterano de Malvinas o con Certificado Único de Discapacidad. No se puede tener a la vez el subsidio del gas por redes."
   - q: "¿Con qué medios de pago se cobra?"
     a: "Con MODO y BNA+, incluidas las billeteras de los bancos adheridos a MODO. Desde el 24 de noviembre se sumaron billeteras no bancarias: el anuncio oficial nombra a Mercado Pago, la app de YPF y Naranja X. El reintegro se aplica en el momento de la compra, en comercios adheridos."
   - q: "¿El descuento de 10% de YPF se suma al reintegro?"
@@ -62,12 +64,12 @@ El reintegro lo creó la Disposición 1/2026 de la Subsecretaría de Eficiencia 
 
 Lo cobran los hogares inscriptos y admitidos en el Registro de Subsidios Energéticos Focalizados (ReSEF) que cumplan alguna de estas condiciones, según el Ministerio de Economía:
 
-- ingresos netos del hogar menores a 3 canastas básicas totales (CBT) del hogar tipo 2 del INDEC;
+- ingresos netos del hogar iguales o inferiores a 3 canastas básicas totales (CBT) del hogar tipo 2 del INDEC;
 - un integrante con certificado de vivienda del Registro Nacional de Barrios Populares (ReNaBaP);
 - un integrante que cobra la pensión vitalicia a veteranos de guerra del Atlántico Sur (Malvinas);
 - un integrante con Certificado Único de Discapacidad (CUD).
 
-Como referencia, en octubre la CBT del hogar tipo 2 del INDEC (cuatro integrantes, en el Gran Buenos Aires) fue de $1.690.000,41: tres canastas suman **$5.070.001**. Es un cálculo propio con el último dato publicado; la validación del ReSEF la hace el Gobierno con sus propios cruces de datos, todos los meses.
+Como referencia, en noviembre la CBT del hogar tipo 2 del INDEC (cuatro integrantes, en el Gran Buenos Aires) fue de $1.697.128,49: tres canastas suman **$5.091.385**. En octubre eran $5.070.001. Es un cálculo propio con el último dato publicado; la validación del ReSEF la hace el Gobierno con sus propios cruces de datos, todos los meses.
 
 El beneficio es excluyente: quien recibe el subsidio del gas por redes no puede cobrar el de la garrafa. La inscripción se hace en argentina.gob.ar/subsidios o en la app Mi Argentina y no tiene fecha límite, pero sin inscripción no hay reintegro.
 
@@ -79,14 +81,14 @@ Ni YPF ni el Gobierno informaron si el 10% de la app y el reintegro se aplican s
 
 ## ¿Cuánto perdió el reintegro con la inflación?
 
-La disposición permite actualizar el monto con el precio del butano y los costos asociados, pero las páginas oficiales siguen informando $9.593. Entre abril y octubre de 2026 (el último dato del INDEC), el índice de precios al consumidor nacional subió **12,52%**. Para comprar lo mismo que en abril, el reintegro tendría que ser de **$10.794**. Dicho de otra forma, los $9.593 de hoy compran 11,1% menos que en abril.
+La disposición permite actualizar el monto con el precio del butano y los costos asociados, pero las páginas oficiales siguen informando $9.593. Entre abril y noviembre de 2026 (el último dato del INDEC, publicado el 15 de diciembre), el índice de precios al consumidor nacional subió **14,24%**. Para comprar lo mismo que en abril, el reintegro tendría que ser de **$10.959**. Dicho de otra forma, los $9.593 de hoy compran 12,5% menos que en abril.
 
 | Concepto | Monto |
 |---|---|
 | Reintegro vigente por garrafa de 10 kilos | $9.593 |
-| Inflación nacional abril-octubre de 2026 (INDEC) | 12,52% |
-| Reintegro equivalente en pesos de octubre | $10.794,20 |
-| Pérdida de poder de compra | 11,1% |
+| Inflación nacional abril-noviembre de 2026 (INDEC) | 14,24% |
+| Reintegro equivalente en pesos de noviembre | $10.958,61 |
+| Pérdida de poder de compra | 12,5% |
 
 Un ejemplo ficticio, con un precio supuesto de $30.000 para la garrafa de 10 kilos (los precios varían según la localidad y el comercio): con el reintegro, un hogar del ReSEF paga $20.407, porque los $9.593 cubren el 32% del precio. Por la app de YPF, el 10% de descuento deja la garrafa en $27.000.
 
