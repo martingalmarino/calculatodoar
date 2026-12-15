@@ -48,6 +48,6 @@ describe("ficha de calculadora", () => {
   it("las cifras de sueldo, IVA e inflación salen de los parámetros", () => {
     assert.match(cifrasDeCuenta("sueldo-neto").map((c) => c.valor).join(" "), /17 %/);
     assert.match(cifrasDeCuenta("iva").map((c) => c.valor).join(" "), /21%/);
-    assert.match(cifrasDeCuenta("inflacion").map((c) => c.valor).join(" "), /2026-10/);
+    assert.match(cifrasDeCuenta("inflacion").map((c) => c.valor).join(" "), /2026-11/);
   });
 });
