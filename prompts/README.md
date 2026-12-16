@@ -66,6 +66,6 @@ Cada calculadora es independiente: podés publicar por partes. El hub de cada ca
 - **Dólar:** si el 30% de los servicios digitales se calcula con o sin IVA, el IIBB de cada provincia y el listado de plataformas exceptuadas del Anexo de la RG 5617.
 - **Costo laboral:** si los $10.000 de detracción adicional son por empleador o por trabajador, la detracción en el SAC, en jornadas parciales y en el RIFL, cómo se trata el FAL en las altas RIFL y el valor mensual del FFEP de la ART.
 - **Préstamos:** el apartado exacto de la exención de IVA para préstamos de vivienda.
-- **Liquidación final:** el SAC sobre vacaciones no gozadas (no se suma, con aclaración) y el plazo de pago del art. 128.
+- **Liquidación final:** el SAC sobre vacaciones no gozadas (no se suma, con aclaración) y el plazo de pago del art. 255 bis (remite a los plazos del art. 128).
 - **Arrastrado de la tanda 1:** los topes de ANSES de enero a octubre de 2026. ARCA los publica en las notas de versión de "Declaración en línea" (por ejemplo, la v47.6 trae abril de 2026: mínima $128.091,45 y máxima $4.162.912,57), así que se pueden completar.
 - **Series que vencen:** el ICL y la UVA se actualizan todos los días y el IPC todos los meses. Sin `npm run data:series`, las calculadoras de alquiler, inflación, plazo fijo y préstamos quedan desactualizadas.

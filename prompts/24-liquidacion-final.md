@@ -23,7 +23,7 @@ Tabla de rubros con una columna "Por qué" (artículo de la LCT). Para el despid
 
 Contenido (laboral/liquidacion-final): h1 "Calculadora de liquidación final 2026: renuncia, despido y mutuo acuerdo",
 fórmula "Liquidación = días trabajados + vacaciones no gozadas + SAC proporcional (+ indemnización, preaviso e integración si es despido sin causa)".
-FAQ: qué me pagan si renuncio, plazo de pago (4 días hábiles, art. 128 [VERIFICAR vigencia tras Ley 27.802]), qué es la integración del mes,
+FAQ: qué me pagan si renuncio, plazo de pago (4 días hábiles si es mensual o quincenal, art. 255 bis LCT, que remite al art. 128; la Ley 27.802 no lo modificó), qué es la integración del mes,
 cómo se hace la renuncia, qué cambia con el mutuo acuerdo. Fuentes: PROCEDENCIA liquidacion, indemnizacion, sac.
 
 Tests (ingreso 2022-03-01, egreso 2026-11-15, remuneración 1.500.000, sin vacaciones gozadas, sin tope):

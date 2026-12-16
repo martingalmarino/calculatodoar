@@ -177,6 +177,9 @@ form.campos{border:1px solid var(--linea)}
 .seg-op:last-child label{border-right:0}
 .seg input:checked+label{background:var(--marca);color:var(--superficie)}
 .seg input:focus-visible+label{outline:3px solid var(--marca);outline-offset:2px}
+.seg.seg-ajusta{flex-wrap:wrap;width:100%}
+.seg.seg-ajusta .seg-op{flex:1 1 14rem;min-width:min(100%, 14rem)}
+.seg.seg-ajusta label{min-width:0;white-space:normal;line-height:1.25;height:100%}
 .resultado{border:2px solid var(--marca);color:var(--tinta)}
 .resultado .rot{font-size:.95rem;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--marca);margin:0 0 var(--s2);font-family:var(--fuente)}
 .resultado output.grande{display:block;font-family:var(--fuente);font-weight:700;font-size:clamp(2.25rem,8vw,3.25rem);letter-spacing:-.03em;line-height:1.1;color:var(--marca);font-variant-numeric:tabular-nums;margin:0 0 var(--s4)}

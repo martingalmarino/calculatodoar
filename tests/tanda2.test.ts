@@ -14,7 +14,7 @@ import { calcularLiquidacionFinal } from "../lib/calc/liquidacionFinal";
 import { calcularIndemnizacion } from "../lib/calc/indemnizacion";
 import { calcularCostoLaboral } from "../lib/calc/costoLaboral";
 import { pAlquiler, pCosto, pDolar, pHorasExtras, pIndem, pInflacion, pLiquidacion, pPlazoFijo, pPrestamo, pVacaciones } from "../lib/params";
-import { categoriasConContenido } from "../lib/content";
+import { CALCULADORAS, categoriasConContenido } from "../lib/content";
 
 const cerca = (a: number, b: number) => assert.ok(Math.abs(a - b) < 0.01, `${a} != ${b}`);
 
@@ -281,6 +281,212 @@ test("liquidación final: renuncia, despido y mutuo acuerdo", () => {
   const mut = calcularLiquidacionFinal({ ...base, motivo: "mutuoAcuerdo", gratificacion: 3_000_000 }, pLiquidacion);
   assert.equal(mut.ok, true);
   if (mut.ok) cerca(mut.total, 5_046_636.99);
+});
+
+const rubro = (r: { rubros: { clave: string; monto: number; porque: string }[] }, clave: string) => {
+  const x = r.rubros.find((i) => i.clave === clave);
+  assert.ok(x, clave);
+  return x;
+};
+
+test("liquidación: el SAC del semestre ya cobrado no se vuelve a sumar", () => {
+  // Egreso el 31/12, con el segundo semestre completo. El SAC del 18/12 ya cubre esos 184 días.
+  const base = {
+    ingreso: "2022-03-01", egreso: "2026-12-31", mejorRemuneracion: 1_500_000,
+    vacacionesGozadas: 0, topeConvenio: 0, huboPreaviso: false,
+  };
+  const sin = calcularLiquidacionFinal({ ...base, motivo: "renuncia" }, pLiquidacion);
+  const con = calcularLiquidacionFinal({ ...base, motivo: "renuncia", sacYaCobrado: true }, pLiquidacion);
+  assert.equal(sin.ok, true);
+  assert.equal(con.ok, true);
+  if (sin.ok && con.ok) {
+    cerca(sin.indem.sacProporcional, 750_000);
+    cerca(rubro(sin, "sacProporcional").monto, 750_000);
+    cerca(sin.indem.diasMes, 1_500_000);
+    cerca(sin.indem.vacaciones, 840_000);
+    cerca(sin.total, 3_090_000);
+    assert.equal(rubro(con, "sacProporcional").monto, 0);
+    assert.match(rubro(con, "sacProporcional").porque, /Ya cobrado/);
+    cerca(con.total, 2_340_000);
+    cerca(con.indem.vacaciones, sin.indem.vacaciones);
+    assert.match(con.notaMotivo, /ya se cobró/);
+  }
+  const desp = calcularLiquidacionFinal({ ...base, motivo: "despidoSinCausa", sacYaCobrado: true }, pLiquidacion);
+  assert.equal(desp.ok, true);
+  if (desp.ok) {
+    assert.equal(rubro(desp, "sacProporcional").monto, 0);
+    cerca(rubro(desp, "sacSobrePreavisoIntegracion").monto, 125_000);
+    cerca(desp.indem.antiguedad, 7_500_000);
+    cerca(desp.indem.preaviso, 1_500_000);
+    cerca(desp.indem.integracion, 0);
+    cerca(desp.total, 11_465_000);
+    assert.match(desp.notaMotivo, /preaviso e integración/);
+  }
+});
+
+test("liquidación: fin de plazo fijo con preaviso y al menos un año paga la mitad del art. 245", () => {
+  const base = {
+    ingreso: "2024-01-01", egreso: "2025-12-31", mejorRemuneracion: 1_000_000,
+    vacacionesGozadas: 0, topeConvenio: 0, huboPreaviso: false, preavisoExtincion: true,
+  };
+  const r = calcularLiquidacionFinal({ ...base, motivo: "plazoFijo" }, pLiquidacion);
+  assert.equal(r.ok, true);
+  if (r.ok) {
+    cerca(r.indem.antiguedad, 2_000_000);
+    cerca(rubro(r, "indemnizacion247").monto, 1_000_000);
+    assert.match(rubro(r, "indemnizacion247").porque, /247/);
+    cerca(r.indem.diasMes, 1_000_000);
+    cerca(r.indem.vacaciones, 560_000);
+    cerca(r.indem.sacProporcional, 500_000);
+    assert.equal(r.indem.preaviso, 0);
+    assert.equal(r.indem.integracion, 0);
+    cerca(r.total, 3_060_000);
+    assert.equal(r.aviso, null);
+    assert.match(r.notaMotivo, /mitad del art\. 245/);
+  }
+  const unAnio = calcularLiquidacionFinal({
+    ...base, motivo: "plazoFijo", ingreso: "2025-03-01", egreso: "2026-03-01", mejorRemuneracion: 1_200_000,
+  }, pLiquidacion);
+  assert.equal(unAnio.ok, true);
+  if (unAnio.ok) cerca(rubro(unAnio, "indemnizacion247").monto, 600_000);
+  const conFraccion = calcularLiquidacionFinal({
+    ...base, motivo: "plazoFijo", ingreso: "2025-01-01", egreso: "2026-05-01", mejorRemuneracion: 1_200_000,
+  }, pLiquidacion);
+  assert.equal(conFraccion.ok, true);
+  if (conFraccion.ok) {
+    cerca(conFraccion.indem.antiguedad, 2_400_000);
+    cerca(rubro(conFraccion, "indemnizacion247").monto, 1_200_000);
+  }
+});
+
+test("liquidación: plazo fijo de menos de un año no usa el mínimo del art. 245", () => {
+  const r = calcularLiquidacionFinal({
+    motivo: "plazoFijo", ingreso: "2025-03-01", egreso: "2026-02-28", mejorRemuneracion: 1_200_000,
+    vacacionesGozadas: 0, topeConvenio: 0, huboPreaviso: false, preavisoExtincion: true,
+  }, pLiquidacion);
+  assert.equal(r.ok, true);
+  if (r.ok) {
+    cerca(r.indem.antiguedad, 1_200_000);
+    assert.equal(rubro(r, "indemnizacion247").monto, 0);
+    assert.match(rubro(r, "indemnizacion247").porque, /1 año/);
+    assert.match(r.notaMotivo, /menos de un año/);
+    assert.equal(r.aviso, null);
+  }
+});
+
+test("liquidación: sin el preaviso del art. 94 no corresponde el art. 247", () => {
+  const r = calcularLiquidacionFinal({
+    motivo: "plazoFijo", ingreso: "2024-01-01", egreso: "2025-12-31", mejorRemuneracion: 1_000_000,
+    vacacionesGozadas: 0, topeConvenio: 0, huboPreaviso: false, preavisoExtincion: false,
+  }, pLiquidacion);
+  assert.equal(r.ok, true);
+  if (r.ok) {
+    assert.equal(rubro(r, "indemnizacion247").monto, 0);
+    cerca(r.total, 2_060_000);
+    assert.match(r.aviso ?? "", /art\. 94/);
+    assert.match(r.notaMotivo, /no corresponde el art\. 247/);
+  }
+  const unMes = calcularLiquidacionFinal({
+    motivo: "plazoFijo", ingreso: "2026-11-01", egreso: "2026-12-01", mejorRemuneracion: 1_000_000,
+    vacacionesGozadas: 0, topeConvenio: 0, huboPreaviso: false, preavisoExtincion: false,
+  }, pLiquidacion);
+  assert.equal(unMes.ok, true);
+  if (unMes.ok) assert.match(unMes.aviso ?? "", /art\. 94/);
+});
+
+test("liquidación: un plazo fijo de menos de un mes no exige preaviso ni paga el art. 247", () => {
+  const r = calcularLiquidacionFinal({
+    motivo: "plazoFijo", ingreso: "2026-12-01", egreso: "2026-12-20", mejorRemuneracion: 1_000_000,
+    vacacionesGozadas: 0, topeConvenio: 0, huboPreaviso: false, preavisoExtincion: false,
+  }, pLiquidacion);
+  assert.equal(r.ok, true);
+  if (r.ok) {
+    assert.equal(rubro(r, "indemnizacion247").monto, 0);
+    assert.match(r.notaMotivo, /menos de un mes/);
+    assert.equal(r.aviso, null);
+  }
+});
+
+test("liquidación: el art. 93 avisa si el plazo fijo supera los 5 años", () => {
+  const r = calcularLiquidacionFinal({
+    motivo: "plazoFijo", ingreso: "2019-01-01", egreso: "2026-01-01", mejorRemuneracion: 1_000_000,
+    vacacionesGozadas: 0, topeConvenio: 0, huboPreaviso: false, preavisoExtincion: true,
+  }, pLiquidacion);
+  assert.equal(r.ok, true);
+  if (r.ok) {
+    cerca(rubro(r, "indemnizacion247").monto, 3_500_000);
+    assert.match(r.aviso ?? "", /art\. 93/);
+  }
+  const justo = calcularLiquidacionFinal({
+    motivo: "plazoFijo", ingreso: "2019-01-01", egreso: "2024-01-01", mejorRemuneracion: 1_000_000,
+    vacacionesGozadas: 0, topeConvenio: 0, huboPreaviso: false, preavisoExtincion: true,
+  }, pLiquidacion);
+  assert.equal(justo.ok, true);
+  if (justo.ok) {
+    cerca(rubro(justo, "indemnizacion247").monto, 2_500_000);
+    assert.equal(justo.aviso, null);
+  }
+});
+
+test("liquidación: el art. 247 usa el tope y el piso del art. 245", () => {
+  const r = calcularLiquidacionFinal({
+    motivo: "plazoFijo", ingreso: "2024-01-01", egreso: "2026-01-01", mejorRemuneracion: 1_500_000,
+    vacacionesGozadas: 0, topeConvenio: 1_200_000, huboPreaviso: false, preavisoExtincion: true,
+  }, pLiquidacion);
+  assert.equal(r.ok, true);
+  if (r.ok) {
+    cerca(r.indem.base, 1_200_000);
+    cerca(r.indem.antiguedad, 2_400_000);
+    cerca(rubro(r, "indemnizacion247").monto, 1_200_000);
+  }
+});
+
+test("liquidación: un año desde el 29 de febrero se cumple el 28 de febrero siguiente", () => {
+  const datos = {
+    motivo: "plazoFijo" as const, ingreso: "2024-02-29", mejorRemuneracion: 1_000_000,
+    vacacionesGozadas: 0, topeConvenio: 0, huboPreaviso: false, preavisoExtincion: true,
+  };
+  const cumple = calcularLiquidacionFinal({ ...datos, egreso: "2025-02-28" }, pLiquidacion);
+  const antes = calcularLiquidacionFinal({ ...datos, egreso: "2025-02-27" }, pLiquidacion);
+  assert.equal(cumple.ok && antes.ok, true);
+  if (cumple.ok && antes.ok) {
+    cerca(rubro(cumple, "indemnizacion247").monto, 500_000);
+    assert.equal(rubro(antes, "indemnizacion247").monto, 0);
+  }
+});
+
+test("liquidación: las vacaciones salen del mismo cálculo que la indemnización", () => {
+  const corto = {
+    ingreso: "2026-09-01", egreso: "2026-12-15", mejorRemuneracion: 1_500_000,
+    vacacionesGozadas: 1, topeConvenio: 0, huboPreaviso: false,
+  };
+  const liq = calcularLiquidacionFinal({ ...corto, motivo: "renuncia" }, pLiquidacion);
+  const ind = calcularIndemnizacion({ ...corto, superoPrueba: true }, pIndem);
+  assert.equal(liq.ok, true);
+  assert.ok(ind);
+  if (liq.ok && ind) {
+    assert.equal(liq.indem.vacaciones, ind.vacaciones);
+    assert.equal(liq.indem.diasVacaciones, ind.diasVacaciones);
+    cerca(rubro(liq, "vacacionesNoGozadas").monto, ind.vacaciones);
+  }
+});
+
+test("liquidación: la FAQ cita el art. 255 bis y no la advertencia de la Ley 27.802", () => {
+  const c = CALCULADORAS.find((x) => x.slug === "liquidacion-final");
+  assert.ok(c);
+  const plazo = c!.faq.find((f) => f.q === "¿Cuál es el plazo de pago?");
+  assert.ok(plazo);
+  assert.match(plazo!.a, /255 bis/);
+  assert.match(plazo!.a, /art\. 128/);
+  assert.match(plazo!.a, /4 días hábiles/);
+  assert.doesNotMatch(plazo!.a, /Verificá la vigencia/);
+  assert.doesNotMatch(plazo!.a, /27\.802/);
+  assert.ok(pLiquidacion.motivos.some((m) => m.clave === "plazoFijo"));
+  const fin = c!.faq.find((f) => f.q.includes("plazo fijo"));
+  assert.ok(fin);
+  assert.match(fin!.a, /247/);
+  assert.match(fin!.a, /95/);
+  assert.match(fin!.a, /250/);
 });
 
 test("costo laboral: tipo B, A, RIFL y FAL", () => {

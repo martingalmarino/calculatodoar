@@ -1,6 +1,6 @@
 {
   "id": "liquidacion-final",
-  "fechaConsulta": "2026-11-09",
+  "fechaConsulta": "2026-12-16",
   "reutiliza": [
     "indemnizacion-despido.json (antigüedad art. 245, preaviso art. 231 inc. b, integración art. 233, vacaciones arts. 150/155/156)",
     "aguinaldo.json (días del semestre)"
@@ -60,11 +60,23 @@
         "sacProporcional"
       ],
       "nota": "Sin indemnización y sin preaviso (art. 231 inc. b, sust. Ley 27.802 art. 48)."
+    },
+    {
+      "clave": "plazoFijo",
+      "nombre": "Fin de contrato a plazo fijo",
+      "rubros": [
+        "diasTrabajados",
+        "vacacionesNoGozadas",
+        "sacProporcional",
+        "indemnizacion247"
+      ],
+      "nota": "Si el contrato se cumple y hubo preaviso, y duró al menos un año, corresponde la indemnización del art. 247: la mitad de la del art. 245 (art. 95, segundo párrafo, y art. 250 LCT). El art. 95 vigente es el del art. 28 de la Ley 27.802. El preaviso del art. 94 es de entre 1 y 2 meses; no hace falta si el contrato duró menos de un mes. Sin ese preaviso el contrato pasa a tiempo indeterminado y esta indemnización no corresponde. Un despido antes del vencimiento es el primer párrafo del art. 95, no este motivo."
     }
   ],
   "sacSobreVacaciones": "La calculadora no suma SAC sobre vacaciones no gozadas (criterio del plenario CNAT «Tulosai», 2009).",
   "fuentes": [
     "https://www.argentina.gob.ar/normativa/nacional/ley-27802-423680/texto",
-    "https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm"
+    "https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm",
+    "https://servicios.infoleg.gob.ar/infolegInternet/verNorma.do?id=167661"
   ]
 }

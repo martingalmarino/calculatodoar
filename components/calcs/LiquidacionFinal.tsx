@@ -18,6 +18,8 @@ export default function LiquidacionFinal() {
   const [preaviso, setPreaviso] = useState(false);
   const [vac, setVac] = useState("0");
   const [grat, setGrat] = useState("3.000.000");
+  const [sacCobrado, setSacCobrado] = useState(false);
+  const [preavisoPlazo, setPreavisoPlazo] = useState(true);
 
   const prom = parsePesos(promedio);
   const r = calcularLiquidacionFinal({
@@ -28,13 +30,15 @@ export default function LiquidacionFinal() {
     vacacionesGozadas: Number(vac) || 0,
     topeConvenio: prom * 3,
     huboPreaviso: preaviso,
+    sacYaCobrado: sacCobrado,
+    preavisoExtincion: motivo === "plazoFijo" ? preavisoPlazo : false,
     gratificacion: motivo === "mutuoAcuerdo" ? parsePesos(grat) : 0,
   }, pLiquidacion);
 
   return (
     <div className="calc">
       <form className="campos" noValidate aria-label="Datos de la liquidación final" onSubmit={(e) => e.preventDefault()}>
-        <Seg name="motivo" legend="Motivo de egreso" value={motivo} onChange={setMotivo} opciones={MOTIVOS} />
+        <Seg name="motivo" legend="Motivo de egreso" value={motivo} onChange={setMotivo} opciones={MOTIVOS} ajustar />
         <Campo id="ingreso" label="Fecha de ingreso">
           <input id="ingreso" type="date" value={ingreso} onChange={(e) => setIngreso(e.target.value)} />
         </Campo>
@@ -42,14 +46,18 @@ export default function LiquidacionFinal() {
           <input id="egreso" type="date" value={egreso} onChange={(e) => setEgreso(e.target.value)} />
         </Campo>
         <MoneyInput id="rem" label="Mejor remuneración mensual, normal y habitual" ayuda="Del último año. Sin aguinaldo, vacaciones ni premios no mensuales." value={rem} onChange={setRem} />
-        {(motivo === "despidoSinCausa") && (
+        {(motivo === "despidoSinCausa" || motivo === "plazoFijo") && (
           <MoneyInput id="prom" label="Salario promedio de tu convenio (opcional)" ayuda="El tope es 3 veces este promedio. Lo fijan las partes del convenio; si no lo conocés, dejalo vacío." value={promedio} onChange={setPromedio} />
         )}
         <Campo id="vac" label="Días de vacaciones ya gozados este año">
           <input id="vac" inputMode="numeric" value={vac} onChange={(e) => setVac(e.target.value.replace(/\D/g, ""))} />
         </Campo>
+        <Check id="sac-cobrado" label="Ya cobré el SAC de este semestre" checked={sacCobrado} onChange={setSacCobrado} ayuda="Si el empleador ya pagó el aguinaldo de este semestre, no se suma de nuevo. Por ejemplo, el del 18 de diciembre cuando el egreso es el 31." />
         {motivo === "despidoSinCausa" && (
           <Check id="preaviso" label="Me preavisaron el despido" checked={preaviso} onChange={setPreaviso} />
+        )}
+        {motivo === "plazoFijo" && (
+          <Check id="preaviso-plazo" label="Me preavisaron el fin del contrato" checked={preavisoPlazo} onChange={setPreavisoPlazo} ayuda="Tiene que ser entre 1 y 2 meses antes del vencimiento (art. 94). Un aviso más corto no cumple. Si el contrato duró menos de un mes, el preaviso no es obligatorio." />
         )}
         {motivo === "mutuoAcuerdo" && (
           <MoneyInput id="grat" label="Gratificación pactada" ayuda="Lo que acuerden las partes (art. 241)." value={grat} onChange={setGrat} />
@@ -60,6 +68,9 @@ export default function LiquidacionFinal() {
         <div>
           {motivo === "despidoConCausa" && (
             <p className="aviso" role="status">Si la causa no se puede probar, corresponde lo mismo que en un despido sin causa.</p>
+          )}
+          {r.aviso && (
+            <p className="aviso" role="status">{r.aviso}</p>
           )}
           <Resultado titulo={`Liquidación: ${r.nombreMotivo}`} grande={pesos0(r.total)}
             lineas={[
