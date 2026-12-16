@@ -21,11 +21,11 @@ export function Check({ id, label, checked, onChange, ayuda }: { id: string; lab
   );
 }
 
-export function Seg<T extends string>({ name, legend, value, opciones, onChange }: { name: string; legend: string; value: T; opciones: { v: T; label: string }[]; onChange: (v: T) => void }) {
+export function Seg<T extends string>({ name, legend, value, opciones, onChange, ajustar }: { name: string; legend: string; value: T; opciones: { v: T; label: string }[]; onChange: (v: T) => void; ajustar?: boolean }) {
   return (
     <fieldset className="campo">
       <legend>{legend}</legend>
-      <div className="seg">
+      <div className={ajustar ? "seg seg-ajusta" : "seg"}>
         {opciones.map((o) => (
           <span key={o.v} className="seg-op">
             <input type="radio" name={name} id={`${name}-${o.v}`} value={o.v} checked={value === o.v} onChange={() => onChange(o.v)} />
