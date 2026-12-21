@@ -6,7 +6,7 @@ slug: como-se-calculan-las-horas-extras
 tipo: guia
 categoria: laboral
 fechaPublicacion: "2026-12-09"
-fechaActualizacion: "2026-12-09"
+fechaActualizacion: "2026-12-21"
 autor: "Redacción Calculalo"
 borrador: false
 imagen:
@@ -39,6 +39,8 @@ fuentes:
     url: "https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/62/texact.htm"
   - titulo: "Ley 27.399, artículo 1 (feriados nacionales inamovibles, entre ellos el 25 de diciembre)."
     url: "https://servicios.infoleg.gob.ar/infolegInternet/anexos/280000-284999/281835/norma.htm"
+  - titulo: "Decreto 1512/2026, Asueto: asueto al personal de la Administración Pública Nacional los días 24 y 31 de diciembre de 2026 (Boletín Oficial del 21/12/2026)."
+    url: "https://www.boletinoficial.gob.ar/detalleAviso/primera/352083/20261221"
 faq:
   - q: "¿Cuándo se pagan las horas extras al 100%?"
     a: "Los sábados después de las 13, los domingos y los feriados. En el resto de los días el recargo es del 50%. Lo fija el artículo 201 de la Ley de Contrato de Trabajo, y un convenio colectivo puede mejorarlo."
@@ -113,7 +115,7 @@ Hay que separar dos cosas. Trabajar el feriado dentro del horario habitual no ge
 
 Las horas que superan la jornada ese día sí son extras y van al 100%. En el ejemplo, 2 horas más el viernes 25 suman 2 × $7.500 × 2 = **$30.000**, aparte del día doble. En la calculadora de horas extras cargá solo esas horas que pasan la jornada; el pago del feriado lo explicamos en la nota sobre [cómo se paga un feriado](/noticias/feriado-7-y-8-de-diciembre-2026-como-se-paga/).
 
-El 24 y el 31 de diciembre, en cambio, no figuran entre los feriados de la Ley 27.399. Este año caen jueves y, salvo que tu convenio diga otra cosa, las extras de esos días van al 50%.
+El 24 y el 31 de diciembre, en cambio, no figuran entre los feriados ni entre los días no laborables de la Ley 27.399. Este año caen jueves y, para quien trabaja en el sector privado, son días hábiles normales: salvo que tu convenio diga otra cosa, las extras de esos días van al 50%. El Decreto 1512/2026, publicado en el Boletín Oficial el 21 de diciembre, otorga asueto esos dos días solo al personal de la Administración Pública Nacional, y no los convierte en feriados. Lo contamos en la nota sobre [el asueto del 24 y el 31 de diciembre](/noticias/asueto-24-y-31-de-diciembre-2026-decreto-1512/).
 
 ## ¿Qué cambió con la reforma laboral?
 
