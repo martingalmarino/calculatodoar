@@ -45,6 +45,46 @@ test("indemnización: en período de prueba no hay preaviso ni antigüedad", () 
   assert.equal(r.antiguedad, 0);
 });
 
+const indemBase = { mejorRemuneracion: 1_500_000, superoPrueba: true, huboPreaviso: false, topeConvenio: 0, vacacionesGozadas: 0 };
+
+test("indemnización: 5 años exactos son 1 mes de preaviso (art. 231 inc. b)", () => {
+  const r = calcularIndemnizacion({ ...indemBase, ingreso: "2021-12-15", egreso: "2026-12-15" }, pIndem)!;
+  assert.equal(r.anios, 5);
+  assert.equal(r.meses, 0);
+  cerca(r.preaviso, 1_500_000);
+});
+
+test("indemnización: 5 años y 1 día son 2 meses de preaviso (art. 231 inc. b)", () => {
+  const r = calcularIndemnizacion({ ...indemBase, ingreso: "2021-12-15", egreso: "2026-12-16" }, pIndem)!;
+  assert.equal(r.anios, 5);
+  assert.equal(r.meses, 0);
+  cerca(r.preaviso, 3_000_000);
+});
+
+test("indemnización: ingreso reciente, menos de medio año, usa el art. 153", () => {
+  // 1/9/2026 a 15/12/2026: 76 días hábiles, debajo de la mitad de 2026 (130,5). 76 / 20 = 3.
+  const r = calcularIndemnizacion({ ...indemBase, ingreso: "2026-09-01", egreso: "2026-12-15" }, pIndem)!;
+  assert.equal(r.vacacionesArt153, true);
+  assert.equal(r.diasHabilesTrabajados, 76);
+  assert.equal(r.diasVacaciones, 3);
+  cerca(r.vacaciones, 180_000);
+  const conGozadas = calcularIndemnizacion({ ...indemBase, ingreso: "2026-09-01", egreso: "2026-12-15", vacacionesGozadas: 1 }, pIndem)!;
+  assert.equal(conGozadas.diasVacaciones, 2);
+});
+
+test("indemnización: más de medio año mantiene las vacaciones proporcionales", () => {
+  // Guía: ingreso 1/3/2022, egreso 15/12/2026, sueldo $1.500.000. 349 días de 2026.
+  const r = calcularIndemnizacion({ ...indemBase, ingreso: "2022-03-01", egreso: "2026-12-15" }, pIndem)!;
+  assert.equal(r.vacacionesArt153, false);
+  assert.equal(r.aniosComputados, 5);
+  cerca(r.antiguedad, 7_500_000);
+  cerca(r.preaviso, 1_500_000);
+  cerca(r.diasVacaciones, (14 * 349) / 365);
+  cerca(r.vacaciones, 803_178.08);
+  cerca(r.integracion, 774_193.55);
+  cerca(r.total, 12_177_476.82);
+});
+
 test("ganancias: liquidación anual, bruto 4.000.000 × 13", () => {
   const r = calcularGanancias({ brutoMensual: 4_000_000, incluirSac: true, conyuge: false, hijos: 0, alquilerMensual: 0, alquilerReli: false, otrasDeducciones: 0 }, pGanancias);
   cerca(r.impuesto, 406_672.43);
